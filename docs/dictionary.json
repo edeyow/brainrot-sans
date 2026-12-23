@@ -1,0 +1,1367 @@
+{
+  "name": "Brainrot Sans",
+  "version": "1.0.0",
+  "entryCount": 168,
+  "features": {
+    "calt": "Live formal-English to brainrot contextual translation (on by default)",
+    "ss12": "Highlight translated brainrot words & phrases in electric violet/magenta (COLRv0/CPAL)"
+  },
+  "palettes": {
+    "light": {
+      "index": 0,
+      "word": "#9333EA",
+      "phrase": "#C026D3"
+    },
+    "dark": {
+      "index": 1,
+      "word": "#C084FC",
+      "phrase": "#F0ABFC"
+    }
+  },
+  "entries": [
+    {
+      "source": "ladies and gentlemen",
+      "target": "chat",
+      "targetCap": "Chat",
+      "category": "phrase",
+      "glyph": "rot.ladies_and_gentlemen",
+      "glyphCap": "rot.ladies_and_gentlemen.cap"
+    },
+    {
+      "source": "let them work",
+      "target": "let them cook",
+      "targetCap": "Let them cook",
+      "category": "phrase",
+      "glyph": "rot.let_them_work",
+      "glyphCap": "rot.let_them_work.cap"
+    },
+    {
+      "source": "in conclusion",
+      "target": "chat we’re cooked",
+      "targetCap": "Chat we’re cooked",
+      "category": "phrase",
+      "glyph": "rot.in_conclusion",
+      "glyphCap": "rot.in_conclusion.cap"
+    },
+    {
+      "source": "pay attention",
+      "target": "lock in chat",
+      "targetCap": "Lock in chat",
+      "category": "phrase",
+      "glyph": "rot.pay_attention",
+      "glyphCap": "rot.pay_attention.cap"
+    },
+    {
+      "source": "complimenting",
+      "target": "glazing",
+      "targetCap": "Glazing",
+      "category": "action",
+      "glyph": "rot.complimenting",
+      "glyphCap": "rot.complimenting.cap"
+    },
+    {
+      "source": "extraordinary",
+      "target": "generational",
+      "targetCap": "Generational",
+      "category": "quality",
+      "glyph": "rot.extraordinary",
+      "glyphCap": "rot.extraordinary.cap"
+    },
+    {
+      "source": "revolutionary",
+      "target": "generational",
+      "targetCap": "Generational",
+      "category": "quality",
+      "glyph": "rot.revolutionary",
+      "glyphCap": "rot.revolutionary.cap"
+    },
+    {
+      "source": "let him work",
+      "target": "let him cook",
+      "targetCap": "Let him cook",
+      "category": "phrase",
+      "glyph": "rot.let_him_work",
+      "glyphCap": "rot.let_him_work.cap"
+    },
+    {
+      "source": "to be honest",
+      "target": "ngl",
+      "targetCap": "Ngl",
+      "category": "phrase",
+      "glyph": "rot.to_be_honest",
+      "glyphCap": "rot.to_be_honest.cap"
+    },
+    {
+      "source": "good morning",
+      "target": "gm chat",
+      "targetCap": "Gm chat",
+      "category": "phrase",
+      "glyph": "rot.good_morning",
+      "glyphCap": "rot.good_morning.cap"
+    },
+    {
+      "source": "constitution",
+      "target": "server rules",
+      "targetCap": "Server rules",
+      "category": "civics",
+      "glyph": "rot.constitution",
+      "glyphCap": "rot.constitution.cap"
+    },
+    {
+      "source": "embarrassing",
+      "target": "cringe",
+      "targetCap": "Cringe",
+      "category": "vibes",
+      "glyph": "rot.embarrassing",
+      "glyphCap": "rot.embarrassing.cap"
+    },
+    {
+      "source": "for example",
+      "target": "like deadass",
+      "targetCap": "Like deadass",
+      "category": "phrase",
+      "glyph": "rot.for_example",
+      "glyphCap": "rot.for_example.cap"
+    },
+    {
+      "source": "makes sense",
+      "target": "hits different",
+      "targetCap": "Hits different",
+      "category": "phrase",
+      "glyph": "rot.makes_sense",
+      "glyphCap": "rot.makes_sense.cap"
+    },
+    {
+      "source": "controversy",
+      "target": "drama",
+      "targetCap": "Drama",
+      "category": "truth",
+      "glyph": "rot.controversy",
+      "glyphCap": "rot.controversy.cap"
+    },
+    {
+      "source": "intelligent",
+      "target": "big brain",
+      "targetCap": "Big brain",
+      "category": "status",
+      "glyph": "rot.intelligent",
+      "glyphCap": "rot.intelligent.cap"
+    },
+    {
+      "source": "proposition",
+      "target": "hot take",
+      "targetCap": "Hot take",
+      "category": "truth",
+      "glyph": "rot.proposition",
+      "glyphCap": "rot.proposition.cap"
+    },
+    {
+      "source": "tranquility",
+      "target": "chill vibes",
+      "targetCap": "Chill vibes",
+      "category": "vibes",
+      "glyph": "rot.tranquility",
+      "glyphCap": "rot.tranquility.cap"
+    },
+    {
+      "source": "go outside",
+      "target": "touch grass",
+      "targetCap": "Touch grass",
+      "category": "phrase",
+      "glyph": "rot.go_outside",
+      "glyphCap": "rot.go_outside.cap"
+    },
+    {
+      "source": "i disagree",
+      "target": "L take",
+      "targetCap": "L take",
+      "category": "phrase",
+      "glyph": "rot.i_disagree",
+      "glyphCap": "rot.i_disagree"
+    },
+    {
+      "source": "make sense",
+      "target": "hit different",
+      "targetCap": "Hit different",
+      "category": "phrase",
+      "glyph": "rot.make_sense",
+      "glyphCap": "rot.make_sense.cap"
+    },
+    {
+      "source": "no problem",
+      "target": "all good fam",
+      "targetCap": "All good fam",
+      "category": "phrase",
+      "glyph": "rot.no_problem",
+      "glyphCap": "rot.no_problem.cap"
+    },
+    {
+      "source": "colleagues",
+      "target": "the homies",
+      "targetCap": "The homies",
+      "category": "people",
+      "glyph": "rot.colleagues",
+      "glyphCap": "rot.colleagues.cap"
+    },
+    {
+      "source": "conscience",
+      "target": "aura",
+      "targetCap": "Aura",
+      "category": "vibes",
+      "glyph": "rot.conscience",
+      "glyphCap": "rot.conscience.cap"
+    },
+    {
+      "source": "delusional",
+      "target": "delulu",
+      "targetCap": "Delulu",
+      "category": "vibes",
+      "glyph": "rot.delusional",
+      "glyphCap": "rot.delusional.cap"
+    },
+    {
+      "source": "determined",
+      "target": "locked in",
+      "targetCap": "Locked in",
+      "category": "vibes",
+      "glyph": "rot.determined",
+      "glyphCap": "rot.determined.cap"
+    },
+    {
+      "source": "government",
+      "target": "mods",
+      "targetCap": "Mods",
+      "category": "civics",
+      "glyph": "rot.government",
+      "glyphCap": "rot.government.cap"
+    },
+    {
+      "source": "impressive",
+      "target": "fire",
+      "targetCap": "Fire",
+      "category": "quality",
+      "glyph": "rot.impressive",
+      "glyphCap": "rot.impressive.cap"
+    },
+    {
+      "source": "incredible",
+      "target": "unreal",
+      "targetCap": "Unreal",
+      "category": "quality",
+      "glyph": "rot.incredible",
+      "glyphCap": "rot.incredible.cap"
+    },
+    {
+      "source": "outrageous",
+      "target": "unhinged",
+      "targetCap": "Unhinged",
+      "category": "vibes",
+      "glyph": "rot.outrageous",
+      "glyphCap": "rot.outrageous.cap"
+    },
+    {
+      "source": "remarkable",
+      "target": "goated",
+      "targetCap": "Goated",
+      "category": "quality",
+      "glyph": "rot.remarkable",
+      "glyphCap": "rot.remarkable.cap"
+    },
+    {
+      "source": "reputation",
+      "target": "aura",
+      "targetCap": "Aura",
+      "category": "vibes",
+      "glyph": "rot.reputation",
+      "glyphCap": "rot.reputation.cap"
+    },
+    {
+      "source": "suspicious",
+      "target": "sus",
+      "targetCap": "Sus",
+      "category": "vibes",
+      "glyph": "rot.suspicious",
+      "glyphCap": "rot.suspicious.cap"
+    },
+    {
+      "source": "understand",
+      "target": "bet",
+      "targetCap": "Bet",
+      "category": "action",
+      "glyph": "rot.understand",
+      "glyphCap": "rot.understand.cap"
+    },
+    {
+      "source": "excuse me",
+      "target": "yo bro",
+      "targetCap": "Yo bro",
+      "category": "phrase",
+      "glyph": "rot.excuse_me",
+      "glyphCap": "rot.excuse_me.cap"
+    },
+    {
+      "source": "of course",
+      "target": "bet",
+      "targetCap": "Bet",
+      "category": "phrase",
+      "glyph": "rot.of_course",
+      "glyphCap": "rot.of_course.cap"
+    },
+    {
+      "source": "thank you",
+      "target": "preciate you",
+      "targetCap": "Preciate you",
+      "category": "phrase",
+      "glyph": "rot.thank_you",
+      "glyphCap": "rot.thank_you.cap"
+    },
+    {
+      "source": "very good",
+      "target": "absolute cinema",
+      "targetCap": "Absolute cinema",
+      "category": "phrase",
+      "glyph": "rot.very_good",
+      "glyphCap": "rot.very_good.cap"
+    },
+    {
+      "source": "attention",
+      "target": "yo chat",
+      "targetCap": "Yo chat",
+      "category": "action",
+      "glyph": "rot.attention",
+      "glyphCap": "rot.attention.cap"
+    },
+    {
+      "source": "beautiful",
+      "target": "valid",
+      "targetCap": "Valid",
+      "category": "quality",
+      "glyph": "rot.beautiful",
+      "glyphCap": "rot.beautiful.cap"
+    },
+    {
+      "source": "certainly",
+      "target": "100% fr",
+      "targetCap": "100% fr",
+      "category": "discourse",
+      "glyph": "rot.certainly",
+      "glyphCap": "rot.certainly"
+    },
+    {
+      "source": "colleague",
+      "target": "bro",
+      "targetCap": "Bro",
+      "category": "people",
+      "glyph": "rot.colleague",
+      "glyphCap": "rot.colleague.cap"
+    },
+    {
+      "source": "dedicated",
+      "target": "locked in",
+      "targetCap": "Locked in",
+      "category": "vibes",
+      "glyph": "rot.dedicated",
+      "glyphCap": "rot.dedicated.cap"
+    },
+    {
+      "source": "delicious",
+      "target": "bussin",
+      "targetCap": "Bussin",
+      "category": "quality",
+      "glyph": "rot.delicious",
+      "glyphCap": "rot.delicious.cap"
+    },
+    {
+      "source": "excellent",
+      "target": "bussin",
+      "targetCap": "Bussin",
+      "category": "quality",
+      "glyph": "rot.excellent",
+      "glyphCap": "rot.excellent.cap"
+    },
+    {
+      "source": "extremely",
+      "target": "lowkey",
+      "targetCap": "Lowkey",
+      "category": "discourse",
+      "glyph": "rot.extremely",
+      "glyphCap": "rot.extremely.cap"
+    },
+    {
+      "source": "greetings",
+      "target": "yo",
+      "targetCap": "Yo",
+      "category": "action",
+      "glyph": "rot.greetings",
+      "glyphCap": "rot.greetings.cap"
+    },
+    {
+      "source": "listening",
+      "target": "tuned in",
+      "targetCap": "Tuned in",
+      "category": "action",
+      "glyph": "rot.listening",
+      "glyphCap": "rot.listening.cap"
+    },
+    {
+      "source": "obviously",
+      "target": "literally",
+      "targetCap": "Literally",
+      "category": "discourse",
+      "glyph": "rot.obviously",
+      "glyphCap": "rot.obviously.cap"
+    },
+    {
+      "source": "opponents",
+      "target": "opps",
+      "targetCap": "Opps",
+      "category": "people",
+      "glyph": "rot.opponents",
+      "glyphCap": "rot.opponents.cap"
+    },
+    {
+      "source": "president",
+      "target": "sigma",
+      "targetCap": "Sigma",
+      "category": "people",
+      "glyph": "rot.president",
+      "glyphCap": "rot.president.cap"
+    },
+    {
+      "source": "seriously",
+      "target": "deadass",
+      "targetCap": "Deadass",
+      "category": "discourse",
+      "glyph": "rot.seriously",
+      "glyphCap": "rot.seriously.cap"
+    },
+    {
+      "source": "strangers",
+      "target": "NPCs",
+      "targetCap": "NPCs",
+      "category": "people",
+      "glyph": "rot.strangers",
+      "glyphCap": "rot.strangers"
+    },
+    {
+      "source": "actually",
+      "target": "deadass",
+      "targetCap": "Deadass",
+      "category": "discourse",
+      "glyph": "rot.actually",
+      "glyphCap": "rot.actually.cap"
+    },
+    {
+      "source": "argument",
+      "target": "beef",
+      "targetCap": "Beef",
+      "category": "truth",
+      "glyph": "rot.argument",
+      "glyphCap": "rot.argument.cap"
+    },
+    {
+      "source": "audience",
+      "target": "chat",
+      "targetCap": "Chat",
+      "category": "people",
+      "glyph": "rot.audience",
+      "glyphCap": "rot.audience.cap"
+    },
+    {
+      "source": "building",
+      "target": "cooking",
+      "targetCap": "Cooking",
+      "category": "action",
+      "glyph": "rot.building",
+      "glyphCap": "rot.building.cap"
+    },
+    {
+      "source": "charisma",
+      "target": "aura",
+      "targetCap": "Aura",
+      "category": "vibes",
+      "glyph": "rot.charisma",
+      "glyphCap": "rot.charisma.cap"
+    },
+    {
+      "source": "citizens",
+      "target": "chat",
+      "targetCap": "Chat",
+      "category": "people",
+      "glyph": "rot.citizens",
+      "glyphCap": "rot.citizens.cap"
+    },
+    {
+      "source": "creating",
+      "target": "cooking",
+      "targetCap": "Cooking",
+      "category": "action",
+      "glyph": "rot.creating",
+      "glyphCap": "rot.creating.cap"
+    },
+    {
+      "source": "defeated",
+      "target": "cooked",
+      "targetCap": "Cooked",
+      "category": "civics",
+      "glyph": "rot.defeated",
+      "glyphCap": "rot.defeated.cap"
+    },
+    {
+      "source": "everyone",
+      "target": "chat",
+      "targetCap": "Chat",
+      "category": "people",
+      "glyph": "rot.everyone",
+      "glyphCap": "rot.everyone.cap"
+    },
+    {
+      "source": "horrible",
+      "target": "cooked",
+      "targetCap": "Cooked",
+      "category": "quality",
+      "glyph": "rot.horrible",
+      "glyphCap": "rot.horrible.cap"
+    },
+    {
+      "source": "mediocre",
+      "target": "mid",
+      "targetCap": "Mid",
+      "category": "quality",
+      "glyph": "rot.mediocre",
+      "glyphCap": "rot.mediocre.cap"
+    },
+    {
+      "source": "mistakes",
+      "target": "massive Ls",
+      "targetCap": "Massive Ls",
+      "category": "civics",
+      "glyph": "rot.mistakes",
+      "glyphCap": "rot.mistakes.cap"
+    },
+    {
+      "source": "obsessed",
+      "target": "down bad",
+      "targetCap": "Down bad",
+      "category": "vibes",
+      "glyph": "rot.obsessed",
+      "glyphCap": "rot.obsessed.cap"
+    },
+    {
+      "source": "opponent",
+      "target": "opp",
+      "targetCap": "Opp",
+      "category": "people",
+      "glyph": "rot.opponent",
+      "glyphCap": "rot.opponent.cap"
+    },
+    {
+      "source": "opposing",
+      "target": "ratioing",
+      "targetCap": "Ratioing",
+      "category": "action",
+      "glyph": "rot.opposing",
+      "glyphCap": "rot.opposing.cap"
+    },
+    {
+      "source": "praising",
+      "target": "glazing",
+      "targetCap": "Glazing",
+      "category": "action",
+      "glyph": "rot.praising",
+      "glyphCap": "rot.praising.cap"
+    },
+    {
+      "source": "presence",
+      "target": "aura",
+      "targetCap": "Aura",
+      "category": "vibes",
+      "glyph": "rot.presence",
+      "glyphCap": "rot.presence.cap"
+    },
+    {
+      "source": "problems",
+      "target": "skill issues",
+      "targetCap": "Skill issues",
+      "category": "civics",
+      "glyph": "rot.problems",
+      "glyphCap": "rot.problems.cap"
+    },
+    {
+      "source": "speaking",
+      "target": "yapping",
+      "targetCap": "Yapping",
+      "category": "action",
+      "glyph": "rot.speaking",
+      "glyphCap": "rot.speaking.cap"
+    },
+    {
+      "source": "stranger",
+      "target": "NPC",
+      "targetCap": "NPC",
+      "category": "people",
+      "glyph": "rot.stranger",
+      "glyphCap": "rot.stranger"
+    },
+    {
+      "source": "strategy",
+      "target": "meta",
+      "targetCap": "Meta",
+      "category": "status",
+      "glyph": "rot.strategy",
+      "glyphCap": "rot.strategy.cap"
+    },
+    {
+      "source": "terrible",
+      "target": "cooked",
+      "targetCap": "Cooked",
+      "category": "quality",
+      "glyph": "rot.terrible",
+      "glyphCap": "rot.terrible.cap"
+    },
+    {
+      "source": "troubles",
+      "target": "skill issues",
+      "targetCap": "Skill issues",
+      "category": "civics",
+      "glyph": "rot.troubles",
+      "glyphCap": "rot.troubles.cap"
+    },
+    {
+      "source": "i agree",
+      "target": "real",
+      "targetCap": "Real",
+      "category": "phrase",
+      "glyph": "rot.i_agree",
+      "glyphCap": "rot.i_agree.cap"
+    },
+    {
+      "source": "amazing",
+      "target": "goated",
+      "targetCap": "Goated",
+      "category": "quality",
+      "glyph": "rot.amazing",
+      "glyphCap": "rot.amazing.cap"
+    },
+    {
+      "source": "awesome",
+      "target": "goated",
+      "targetCap": "Goated",
+      "category": "quality",
+      "glyph": "rot.awesome",
+      "glyphCap": "rot.awesome.cap"
+    },
+    {
+      "source": "awkward",
+      "target": "cringe",
+      "targetCap": "Cringe",
+      "category": "vibes",
+      "glyph": "rot.awkward",
+      "glyphCap": "rot.awkward.cap"
+    },
+    {
+      "source": "believe",
+      "target": "lowkey think",
+      "targetCap": "Lowkey think",
+      "category": "action",
+      "glyph": "rot.believe",
+      "glyphCap": "rot.believe.cap"
+    },
+    {
+      "source": "clearly",
+      "target": "literally",
+      "targetCap": "Literally",
+      "category": "discourse",
+      "glyph": "rot.clearly",
+      "glyphCap": "rot.clearly.cap"
+    },
+    {
+      "source": "country",
+      "target": "server",
+      "targetCap": "Server",
+      "category": "civics",
+      "glyph": "rot.country",
+      "glyphCap": "rot.country.cap"
+    },
+    {
+      "source": "cowards",
+      "target": "NPCs",
+      "targetCap": "NPCs",
+      "category": "people",
+      "glyph": "rot.cowards",
+      "glyphCap": "rot.cowards"
+    },
+    {
+      "source": "created",
+      "target": "cooked up",
+      "targetCap": "Cooked up",
+      "category": "action",
+      "glyph": "rot.created",
+      "glyphCap": "rot.created.cap"
+    },
+    {
+      "source": "enemies",
+      "target": "opps",
+      "targetCap": "Opps",
+      "category": "people",
+      "glyph": "rot.enemies",
+      "glyphCap": "rot.enemies.cap"
+    },
+    {
+      "source": "fashion",
+      "target": "drip",
+      "targetCap": "Drip",
+      "category": "status",
+      "glyph": "rot.fashion",
+      "glyphCap": "rot.fashion.cap"
+    },
+    {
+      "source": "fathers",
+      "target": "OGs",
+      "targetCap": "OGs",
+      "category": "people",
+      "glyph": "rot.fathers",
+      "glyphCap": "rot.fathers"
+    },
+    {
+      "source": "focused",
+      "target": "locked in",
+      "targetCap": "Locked in",
+      "category": "vibes",
+      "glyph": "rot.focused",
+      "glyphCap": "rot.focused.cap"
+    },
+    {
+      "source": "fortune",
+      "target": "RNG",
+      "targetCap": "RNG",
+      "category": "status",
+      "glyph": "rot.fortune",
+      "glyphCap": "rot.fortune"
+    },
+    {
+      "source": "freedom",
+      "target": "main character energy",
+      "targetCap": "Main character energy",
+      "category": "civics",
+      "glyph": "rot.freedom",
+      "glyphCap": "rot.freedom.cap"
+    },
+    {
+      "source": "friends",
+      "target": "homies",
+      "targetCap": "Homies",
+      "category": "people",
+      "glyph": "rot.friends",
+      "glyphCap": "rot.friends.cap"
+    },
+    {
+      "source": "goodbye",
+      "target": "peace out",
+      "targetCap": "Peace out",
+      "category": "action",
+      "glyph": "rot.goodbye",
+      "glyphCap": "rot.goodbye.cap"
+    },
+    {
+      "source": "history",
+      "target": "lore",
+      "targetCap": "Lore",
+      "category": "status",
+      "glyph": "rot.history",
+      "glyphCap": "rot.history.cap"
+    },
+    {
+      "source": "however",
+      "target": "nah tho",
+      "targetCap": "Nah tho",
+      "category": "discourse",
+      "glyph": "rot.however",
+      "glyphCap": "rot.however.cap"
+    },
+    {
+      "source": "justice",
+      "target": "vibe check",
+      "targetCap": "Vibe check",
+      "category": "civics",
+      "glyph": "rot.justice",
+      "glyphCap": "rot.justice.cap"
+    },
+    {
+      "source": "leaders",
+      "target": "sigmas",
+      "targetCap": "Sigmas",
+      "category": "people",
+      "glyph": "rot.leaders",
+      "glyphCap": "rot.leaders.cap"
+    },
+    {
+      "source": "liberty",
+      "target": "main character energy",
+      "targetCap": "Main character energy",
+      "category": "civics",
+      "glyph": "rot.liberty",
+      "glyphCap": "rot.liberty.cap"
+    },
+    {
+      "source": "mistake",
+      "target": "massive L",
+      "targetCap": "Massive L",
+      "category": "civics",
+      "glyph": "rot.mistake",
+      "glyphCap": "rot.mistake.cap"
+    },
+    {
+      "source": "opinion",
+      "target": "hot take",
+      "targetCap": "Hot take",
+      "category": "truth",
+      "glyph": "rot.opinion",
+      "glyphCap": "rot.opinion.cap"
+    },
+    {
+      "source": "perfect",
+      "target": "peak",
+      "targetCap": "Peak",
+      "category": "quality",
+      "glyph": "rot.perfect",
+      "glyphCap": "rot.perfect.cap"
+    },
+    {
+      "source": "perhaps",
+      "target": "lowkey maybe",
+      "targetCap": "Lowkey maybe",
+      "category": "discourse",
+      "glyph": "rot.perhaps",
+      "glyphCap": "rot.perhaps.cap"
+    },
+    {
+      "source": "problem",
+      "target": "skill issue",
+      "targetCap": "Skill issue",
+      "category": "civics",
+      "glyph": "rot.problem",
+      "glyphCap": "rot.problem.cap"
+    },
+    {
+      "source": "respect",
+      "target": "aura",
+      "targetCap": "Aura",
+      "category": "vibes",
+      "glyph": "rot.respect",
+      "glyphCap": "rot.respect.cap"
+    },
+    {
+      "source": "strange",
+      "target": "sus",
+      "targetCap": "Sus",
+      "category": "vibes",
+      "glyph": "rot.strange",
+      "glyphCap": "rot.strange.cap"
+    },
+    {
+      "source": "success",
+      "target": "massive W",
+      "targetCap": "Massive W",
+      "category": "civics",
+      "glyph": "rot.success",
+      "glyphCap": "rot.success.cap"
+    },
+    {
+      "source": "talking",
+      "target": "yapping",
+      "targetCap": "Yapping",
+      "category": "action",
+      "glyph": "rot.talking",
+      "glyphCap": "rot.talking.cap"
+    },
+    {
+      "source": "testing",
+      "target": "vibe checking",
+      "targetCap": "Vibe checking",
+      "category": "action",
+      "glyph": "rot.testing",
+      "glyphCap": "rot.testing.cap"
+    },
+    {
+      "source": "victory",
+      "target": "massive W",
+      "targetCap": "Massive W",
+      "category": "civics",
+      "glyph": "rot.victory",
+      "glyphCap": "rot.victory.cap"
+    },
+    {
+      "source": "welfare",
+      "target": "bag",
+      "targetCap": "Bag",
+      "category": "status",
+      "glyph": "rot.welfare",
+      "glyphCap": "rot.welfare.cap"
+    },
+    {
+      "source": "working",
+      "target": "cooking",
+      "targetCap": "Cooking",
+      "category": "action",
+      "glyph": "rot.working",
+      "glyphCap": "rot.working.cap"
+    },
+    {
+      "source": "agreed",
+      "target": "bet",
+      "targetCap": "Bet",
+      "category": "action",
+      "glyph": "rot.agreed",
+      "glyphCap": "rot.agreed.cap"
+    },
+    {
+      "source": "boring",
+      "target": "mid",
+      "targetCap": "Mid",
+      "category": "quality",
+      "glyph": "rot.boring",
+      "glyphCap": "rot.boring.cap"
+    },
+    {
+      "source": "cannot",
+      "target": "literally can’t",
+      "targetCap": "Literally can’t",
+      "category": "discourse",
+      "glyph": "rot.cannot",
+      "glyphCap": "rot.cannot.cap"
+    },
+    {
+      "source": "crisis",
+      "target": "skill issue",
+      "targetCap": "Skill issue",
+      "category": "civics",
+      "glyph": "rot.crisis",
+      "glyphCap": "rot.crisis.cap"
+    },
+    {
+      "source": "failed",
+      "target": "cooked",
+      "targetCap": "Cooked",
+      "category": "civics",
+      "glyph": "rot.failed",
+      "glyphCap": "rot.failed.cap"
+    },
+    {
+      "source": "friend",
+      "target": "bro",
+      "targetCap": "Bro",
+      "category": "people",
+      "glyph": "rot.friend",
+      "glyphCap": "rot.friend.cap"
+    },
+    {
+      "source": "genius",
+      "target": "big brain",
+      "targetCap": "Big brain",
+      "category": "status",
+      "glyph": "rot.genius",
+      "glyphCap": "rot.genius.cap"
+    },
+    {
+      "source": "honest",
+      "target": "real",
+      "targetCap": "Real",
+      "category": "truth",
+      "glyph": "rot.honest",
+      "glyphCap": "rot.honest.cap"
+    },
+    {
+      "source": "indeed",
+      "target": "fr",
+      "targetCap": "Fr",
+      "category": "discourse",
+      "glyph": "rot.indeed",
+      "glyphCap": "rot.indeed.cap"
+    },
+    {
+      "source": "insane",
+      "target": "unhinged",
+      "targetCap": "Unhinged",
+      "category": "vibes",
+      "glyph": "rot.insane",
+      "glyphCap": "rot.insane.cap"
+    },
+    {
+      "source": "leader",
+      "target": "sigma",
+      "targetCap": "Sigma",
+      "category": "people",
+      "glyph": "rot.leader",
+      "glyphCap": "rot.leader.cap"
+    },
+    {
+      "source": "listen",
+      "target": "yo chat",
+      "targetCap": "Yo chat",
+      "category": "action",
+      "glyph": "rot.listen",
+      "glyphCap": "rot.listen.cap"
+    },
+    {
+      "source": "nation",
+      "target": "server",
+      "targetCap": "Server",
+      "category": "civics",
+      "glyph": "rot.nation",
+      "glyphCap": "rot.nation.cap"
+    },
+    {
+      "source": "outfit",
+      "target": "drip",
+      "targetCap": "Drip",
+      "category": "status",
+      "glyph": "rot.outfit",
+      "glyphCap": "rot.outfit.cap"
+    },
+    {
+      "source": "people",
+      "target": "chat",
+      "targetCap": "Chat",
+      "category": "people",
+      "glyph": "rot.people",
+      "glyphCap": "rot.people.cap"
+    },
+    {
+      "source": "perish",
+      "target": "get ratioed",
+      "targetCap": "Get ratioed",
+      "category": "action",
+      "glyph": "rot.perish",
+      "glyphCap": "rot.perish.cap"
+    },
+    {
+      "source": "praise",
+      "target": "glaze",
+      "targetCap": "Glaze",
+      "category": "action",
+      "glyph": "rot.praise",
+      "glyphCap": "rot.praise.cap"
+    },
+    {
+      "source": "proper",
+      "target": "valid",
+      "targetCap": "Valid",
+      "category": "quality",
+      "glyph": "rot.proper",
+      "glyphCap": "rot.proper.cap"
+    },
+    {
+      "source": "really",
+      "target": "fr fr",
+      "targetCap": "Fr fr",
+      "category": "discourse",
+      "glyph": "rot.really",
+      "glyphCap": "rot.really.cap"
+    },
+    {
+      "source": "ruined",
+      "target": "cooked",
+      "targetCap": "Cooked",
+      "category": "civics",
+      "glyph": "rot.ruined",
+      "glyphCap": "rot.ruined.cap"
+    },
+    {
+      "source": "speech",
+      "target": "yap",
+      "targetCap": "Yap",
+      "category": "action",
+      "glyph": "rot.speech",
+      "glyphCap": "rot.speech.cap"
+    },
+    {
+      "source": "suffer",
+      "target": "tank",
+      "targetCap": "Tank",
+      "category": "action",
+      "glyph": "rot.suffer",
+      "glyphCap": "rot.suffer.cap"
+    },
+    {
+      "source": "talked",
+      "target": "yapped",
+      "targetCap": "Yapped",
+      "category": "action",
+      "glyph": "rot.talked",
+      "glyphCap": "rot.talked.cap"
+    },
+    {
+      "source": "wealth",
+      "target": "bread",
+      "targetCap": "Bread",
+      "category": "status",
+      "glyph": "rot.wealth",
+      "glyphCap": "rot.wealth.cap"
+    },
+    {
+      "source": "angry",
+      "target": "pressed",
+      "targetCap": "Pressed",
+      "category": "vibes",
+      "glyph": "rot.angry",
+      "glyphCap": "rot.angry.cap"
+    },
+    {
+      "source": "awful",
+      "target": "L",
+      "targetCap": "L",
+      "category": "quality",
+      "glyph": "rot.awful",
+      "glyphCap": "rot.awful"
+    },
+    {
+      "source": "crazy",
+      "target": "unhinged",
+      "targetCap": "Unhinged",
+      "category": "vibes",
+      "glyph": "rot.crazy",
+      "glyphCap": "rot.crazy.cap"
+    },
+    {
+      "source": "enemy",
+      "target": "opp",
+      "targetCap": "Opp",
+      "category": "people",
+      "glyph": "rot.enemy",
+      "glyphCap": "rot.enemy.cap"
+    },
+    {
+      "source": "error",
+      "target": "massive L",
+      "targetCap": "Massive L",
+      "category": "civics",
+      "glyph": "rot.error",
+      "glyphCap": "rot.error.cap"
+    },
+    {
+      "source": "false",
+      "target": "fake news",
+      "targetCap": "Fake news",
+      "category": "truth",
+      "glyph": "rot.false",
+      "glyphCap": "rot.false.cap"
+    },
+    {
+      "source": "great",
+      "target": "goated",
+      "targetCap": "Goated",
+      "category": "quality",
+      "glyph": "rot.great",
+      "glyphCap": "rot.great.cap"
+    },
+    {
+      "source": "hello",
+      "target": "yo",
+      "targetCap": "Yo",
+      "category": "action",
+      "glyph": "rot.hello",
+      "glyphCap": "rot.hello.cap"
+    },
+    {
+      "source": "lying",
+      "target": "capping",
+      "targetCap": "Capping",
+      "category": "truth",
+      "glyph": "rot.lying",
+      "glyphCap": "rot.lying.cap"
+    },
+    {
+      "source": "money",
+      "target": "bread",
+      "targetCap": "Bread",
+      "category": "status",
+      "glyph": "rot.money",
+      "glyphCap": "rot.money.cap"
+    },
+    {
+      "source": "sleep",
+      "target": "log off",
+      "targetCap": "Log off",
+      "category": "action",
+      "glyph": "rot.sleep",
+      "glyphCap": "rot.sleep.cap"
+    },
+    {
+      "source": "smart",
+      "target": "big brain",
+      "targetCap": "Big brain",
+      "category": "status",
+      "glyph": "rot.smart",
+      "glyphCap": "rot.smart.cap"
+    },
+    {
+      "source": "style",
+      "target": "drip",
+      "targetCap": "Drip",
+      "category": "status",
+      "glyph": "rot.style",
+      "glyphCap": "rot.style.cap"
+    },
+    {
+      "source": "talks",
+      "target": "yaps",
+      "targetCap": "Yaps",
+      "category": "action",
+      "glyph": "rot.talks",
+      "glyphCap": "rot.talks.cap"
+    },
+    {
+      "source": "think",
+      "target": "lowkey think",
+      "targetCap": "Lowkey think",
+      "category": "action",
+      "glyph": "rot.think",
+      "glyphCap": "rot.think.cap"
+    },
+    {
+      "source": "truly",
+      "target": "lowkey",
+      "targetCap": "Lowkey",
+      "category": "discourse",
+      "glyph": "rot.truly",
+      "glyphCap": "rot.truly.cap"
+    },
+    {
+      "source": "truth",
+      "target": "no cap",
+      "targetCap": "No cap",
+      "category": "truth",
+      "glyph": "rot.truth",
+      "glyphCap": "rot.truth.cap"
+    },
+    {
+      "source": "upset",
+      "target": "salty",
+      "targetCap": "Salty",
+      "category": "vibes",
+      "glyph": "rot.upset",
+      "glyphCap": "rot.upset.cap"
+    },
+    {
+      "source": "weird",
+      "target": "sus",
+      "targetCap": "Sus",
+      "category": "vibes",
+      "glyph": "rot.weird",
+      "glyphCap": "rot.weird.cap"
+    },
+    {
+      "source": "cool",
+      "target": "fire",
+      "targetCap": "Fire",
+      "category": "quality",
+      "glyph": "rot.cool",
+      "glyphCap": "rot.cool.cap"
+    },
+    {
+      "source": "good",
+      "target": "peak",
+      "targetCap": "Peak",
+      "category": "quality",
+      "glyph": "rot.good",
+      "glyphCap": "rot.good.cap"
+    },
+    {
+      "source": "king",
+      "target": "goat",
+      "targetCap": "Goat",
+      "category": "people",
+      "glyph": "rot.king",
+      "glyphCap": "rot.king.cap"
+    },
+    {
+      "source": "lies",
+      "target": "caps",
+      "targetCap": "Caps",
+      "category": "truth",
+      "glyph": "rot.lies",
+      "glyphCap": "rot.lies.cap"
+    },
+    {
+      "source": "talk",
+      "target": "yap",
+      "targetCap": "Yap",
+      "category": "action",
+      "glyph": "rot.talk",
+      "glyphCap": "rot.talk.cap"
+    },
+    {
+      "source": "true",
+      "target": "real",
+      "targetCap": "Real",
+      "category": "truth",
+      "glyph": "rot.true",
+      "glyphCap": "rot.true.cap"
+    },
+    {
+      "source": "very",
+      "target": "mad",
+      "targetCap": "Mad",
+      "category": "discourse",
+      "glyph": "rot.very",
+      "glyphCap": "rot.very.cap"
+    },
+    {
+      "source": "wild",
+      "target": "unhinged",
+      "targetCap": "Unhinged",
+      "category": "vibes",
+      "glyph": "rot.wild",
+      "glyphCap": "rot.wild.cap"
+    },
+    {
+      "source": "work",
+      "target": "grind",
+      "targetCap": "Grind",
+      "category": "action",
+      "glyph": "rot.work",
+      "glyphCap": "rot.work.cap"
+    },
+    {
+      "source": "bad",
+      "target": "mid",
+      "targetCap": "Mid",
+      "category": "quality",
+      "glyph": "rot.bad",
+      "glyphCap": "rot.bad.cap"
+    },
+    {
+      "source": "ceo",
+      "target": "goat",
+      "targetCap": "Goat",
+      "category": "people",
+      "glyph": "rot.ceo",
+      "glyphCap": "rot.ceo.cap"
+    },
+    {
+      "source": "lie",
+      "target": "cap",
+      "targetCap": "Cap",
+      "category": "truth",
+      "glyph": "rot.lie",
+      "glyphCap": "rot.lie.cap"
+    },
+    {
+      "source": "mad",
+      "target": "pressed",
+      "targetCap": "Pressed",
+      "category": "vibes",
+      "glyph": "rot.mad",
+      "glyphCap": "rot.mad.cap"
+    },
+    {
+      "source": "war",
+      "target": "beef",
+      "targetCap": "Beef",
+      "category": "civics",
+      "glyph": "rot.war",
+      "glyphCap": "rot.war.cap"
+    }
+  ]
+}
