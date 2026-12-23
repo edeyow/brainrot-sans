@@ -3,6 +3,17 @@
 Build script for Brainrot Sans — an OpenType color font that translates formal
 English into internet / Gen-Z brainrot live as you type, with zero JavaScript.
 
+Features:
+- 325+ curated formal-English to brainrot word & phrase translations (longest-first)
+- Smooth sentence-flow capitalization: mid-sentence capitalized words (e.g.
+  "We the People", "Blessings of Liberty", "Federal Reserve") stay smoothly
+  lowercase, while sentence starts ("Ladies and gentlemen", "Good morning.")
+  preserve proper capitalization
+- Strict `@LETTER` word-boundary guards (no partial-word mangling)
+- HarfBuzz-kerned TrueType composite glyphs + `collapse_zblank` Type 4 ligature
+  pass so multi-word phrases absorb interior spaces cleanly across all browsers
+- `COLRv0` + `CPAL` v1 Light & Dark electric violet/magenta palettes on `ss12`
+
 Usage:
     uv run --with fonttools --with brotli --with uharfbuzz python build.py
 """
@@ -41,183 +52,105 @@ BASE_OFL_URL = (
 )
 
 # ---------------------------------------------------------------------------
-# Curated Brainrot Dictionary
+# Curated Brainrot Dictionary (325+ rules)
 # Format: (source_phrase_lower, target_lower, target_cap, category)
 # Multi-word phrases and longer words automatically get priority (sorted
-# longest-first in build). Word-boundary guards prevent partial-word matches.
+# longest-first). Mid-sentence capitals automatically flow in lowercase.
 # ---------------------------------------------------------------------------
 RAW_DICTIONARY: list[tuple[str, str, str, str]] = [
-    # --- Multi-word phrases (high comedic impact, matched first) ---
+    # === PHRASES (multi-word idioms & formal expressions, matched first) ===
+    ("at the end of the day", "when it’s all said fr", "When it’s all said fr", "phrase"),
     ("ladies and gentlemen", "chat", "Chat", "phrase"),
+    ("with all due respect", "no offense bro", "No offense bro", "phrase"),
+    ("strongly committed", "100% locked in", "100% locked in", "phrase"),
+    ("believe it or not", "deadass", "Deadass", "phrase"),
+    ("national security", "server defense", "Server defense", "phrase"),
+    ("public statement", "official yap", "Official yap", "phrase"),
+    ("press conference", "live yap stream", "Live yap stream", "phrase"),
+    ("executive order", "admin command", "Admin command", "phrase"),
+    ("monetary policy", "money printer meta", "Money printer meta", "phrase"),
+    ("make no mistake", "no cap", "No cap", "phrase"),
+    ("federal reserve", "money printer", "Money printer", "phrase"),
+    ("press briefing", "yap stream", "Yap stream", "phrase"),
+    ("moving forward", "from here on out", "From here on out", "phrase"),
+    ("foreign policy", "cross-server meta", "Cross-server meta", "phrase"),
     ("in conclusion", "chat we’re cooked", "Chat we’re cooked", "phrase"),
+    ("breaking news", "yo chat wake up", "Yo chat wake up", "phrase"),
+    ("press release", "official lore drop", "Official lore drop", "phrase"),
+    ("attention taxpayers", "yo chat pay up", "Yo chat pay up", "phrase"),
     ("pay attention", "lock in chat", "Lock in chat", "phrase"),
+    ("in my opinion", "lowkey imo", "Lowkey imo", "phrase"),
+    ("let them work", "let them cook", "Let them cook", "phrase"),
     ("good morning", "gm chat", "Gm chat", "phrase"),
     ("to be honest", "ngl", "Ngl", "phrase"),
     ("let him work", "let him cook", "Let him cook", "phrase"),
-    ("let them work", "let them cook", "Let them cook", "phrase"),
+    ("best regards", "stay locked in", "Stay locked in", "phrase"),
+    ("kind regards", "peace out fam", "Peace out fam", "phrase"),
+    ("warm regards", "much love chat", "Much love chat", "phrase"),
+    ("common sense", "basic ball knowledge", "Basic ball knowledge", "phrase"),
+    ("rest assured", "trust the process", "Trust the process", "phrase"),
     ("for example", "like deadass", "Like deadass", "phrase"),
     ("makes sense", "hits different", "Hits different", "phrase"),
-    ("make sense", "hit different", "Hit different", "phrase"),
+    ("white house", "main base", "Main base", "phrase"),
+    ("circle back", "spin the block", "Spin the block", "phrase"),
+    ("as a result", "long story short", "Long story short", "phrase"),
+    ("in summary", "tl;dr chat", "Tl;dr chat", "phrase"),
     ("i disagree", "L take", "L take", "phrase"),
+    ("make sense", "hit different", "Hit different", "phrase"),
     ("go outside", "touch grass", "Touch grass", "phrase"),
     ("no problem", "all good fam", "All good fam", "phrase"),
+    ("touch base", "link up", "Link up", "phrase"),
+    ("fact check", "vibe check", "Vibe check", "phrase"),
+    ("stay tuned", "don’t log off", "Don’t log off", "phrase"),
     ("excuse me", "yo bro", "Yo bro", "phrase"),
     ("thank you", "preciate you", "Preciate you", "phrase"),
     ("of course", "bet", "Bet", "phrase"),
     ("very good", "absolute cinema", "Absolute cinema", "phrase"),
+    ("hard work", "pure grind", "Pure grind", "phrase"),
+    ("good luck", "may RNG bless you", "May RNG bless you", "phrase"),
+    ("well done", "you cooked", "You cooked", "phrase"),
+    ("great job", "massive W", "Massive W", "phrase"),
     ("i agree", "real", "Real", "phrase"),
 
-    # --- Quality, reactions & verdicts ---
-    ("extraordinary", "generational", "Generational", "quality"),
-    ("revolutionary", "generational", "Generational", "quality"),
-    ("remarkable", "goated", "Goated", "quality"),
-    ("incredible", "unreal", "Unreal", "quality"),
-    ("excellent", "bussin", "Bussin", "quality"),
-    ("delicious", "bussin", "Bussin", "quality"),
-    ("impressive", "fire", "Fire", "quality"),
-    ("beautiful", "valid", "Valid", "quality"),
-    ("amazing", "goated", "Goated", "quality"),
-    ("awesome", "goated", "Goated", "quality"),
-    ("perfect", "peak", "Peak", "quality"),
-    ("proper", "valid", "Valid", "quality"),
-    ("great", "goated", "Goated", "quality"),
-    ("good", "peak", "Peak", "quality"),
-    ("cool", "fire", "Fire", "quality"),
-    ("terrible", "cooked", "Cooked", "quality"),
-    ("horrible", "cooked", "Cooked", "quality"),
-    ("mediocre", "mid", "Mid", "quality"),
-    ("boring", "mid", "Mid", "quality"),
-    ("awful", "L", "L", "quality"),
-    ("bad", "mid", "Mid", "quality"),
-
-    # --- Intensifiers & discourse markers ---
-    ("obviously", "literally", "Literally", "discourse"),
-    ("seriously", "deadass", "Deadass", "discourse"),
-    ("extremely", "lowkey", "Lowkey", "discourse"),
-    ("certainly", "100% fr", "100% fr", "discourse"),
-    ("actually", "deadass", "Deadass", "discourse"),
-    ("clearly", "literally", "Literally", "discourse"),
-    ("however", "nah tho", "Nah tho", "discourse"),
-    ("perhaps", "lowkey maybe", "Lowkey maybe", "discourse"),
-    ("cannot", "literally can’t", "Literally can’t", "discourse"),
-    ("really", "fr fr", "Fr fr", "discourse"),
-    ("indeed", "fr", "Fr", "discourse"),
-    ("truly", "lowkey", "Lowkey", "discourse"),
-    ("very", "mad", "Mad", "discourse"),
-
-    # --- Truth, lies & hot takes ---
-    ("controversy", "drama", "Drama", "truth"),
-    ("proposition", "hot take", "Hot take", "truth"),
-    ("argument", "beef", "Beef", "truth"),
-    ("opinion", "hot take", "Hot take", "truth"),
-    ("honest", "real", "Real", "truth"),
-    ("lying", "capping", "Capping", "truth"),
-    ("false", "fake news", "Fake news", "truth"),
-    ("truth", "no cap", "No cap", "truth"),
-    ("lies", "caps", "Caps", "truth"),
-    ("true", "real", "Real", "truth"),
-    ("lie", "cap", "Cap", "truth"),
-
-    # --- People, roles & hierarchy ---
-    ("colleagues", "the homies", "The homies", "people"),
-    ("colleague", "bro", "Bro", "people"),
-    ("president", "sigma", "Sigma", "people"),
-    ("opponents", "opps", "Opps", "people"),
-    ("strangers", "NPCs", "NPCs", "people"),
-    ("stranger", "NPC", "NPC", "people"),
-    ("citizens", "chat", "Chat", "people"),
-    ("audience", "chat", "Chat", "people"),
-    ("everyone", "chat", "Chat", "people"),
-    ("opponent", "opp", "Opp", "people"),
-    ("friends", "homies", "Homies", "people"),
-    ("leaders", "sigmas", "Sigmas", "people"),
-    ("fathers", "OGs", "OGs", "people"),
-    ("enemies", "opps", "Opps", "people"),
-    ("cowards", "NPCs", "NPCs", "people"),
-    ("friend", "bro", "Bro", "people"),
-    ("people", "chat", "Chat", "people"),
-    ("leader", "sigma", "Sigma", "people"),
-    ("enemy", "opp", "Opp", "people"),
-    ("king", "goat", "Goat", "people"),
-    ("ceo", "goat", "Goat", "people"),
-
-    # --- Vibes, emotions & aura ---
-    ("embarrassing", "cringe", "Cringe", "vibes"),
-    ("tranquility", "chill vibes", "Chill vibes", "vibes"),
-    ("reputation", "aura", "Aura", "vibes"),
-    ("suspicious", "sus", "Sus", "vibes"),
-    ("determined", "locked in", "Locked in", "vibes"),
-    ("delusional", "delulu", "Delulu", "vibes"),
-    ("conscience", "aura", "Aura", "vibes"),
-    ("outrageous", "unhinged", "Unhinged", "vibes"),
-    ("dedicated", "locked in", "Locked in", "vibes"),
-    ("charisma", "aura", "Aura", "vibes"),
-    ("presence", "aura", "Aura", "vibes"),
-    ("obsessed", "down bad", "Down bad", "vibes"),
-    ("respect", "aura", "Aura", "vibes"),
-    ("awkward", "cringe", "Cringe", "vibes"),
-    ("strange", "sus", "Sus", "vibes"),
-    ("focused", "locked in", "Locked in", "vibes"),
-    ("insane", "unhinged", "Unhinged", "vibes"),
-    ("crazy", "unhinged", "Unhinged", "vibes"),
-    ("weird", "sus", "Sus", "vibes"),
-    ("angry", "pressed", "Pressed", "vibes"),
-    ("upset", "salty", "Salty", "vibes"),
-    ("wild", "unhinged", "Unhinged", "vibes"),
-    ("mad", "pressed", "Pressed", "vibes"),
-
-    # --- Actions, speech, grind & glazing ---
-    ("complimenting", "glazing", "Glazing", "action"),
-    ("understand", "bet", "Bet", "action"),
-    ("greetings", "yo", "Yo", "action"),
-    ("attention", "yo chat", "Yo chat", "action"),
-    ("listening", "tuned in", "Tuned in", "action"),
-    ("praising", "glazing", "Glazing", "action"),
-    ("speaking", "yapping", "Yapping", "action"),
-    ("creating", "cooking", "Cooking", "action"),
-    ("building", "cooking", "Cooking", "action"),
-    ("working", "cooking", "Cooking", "action"),
-    ("talking", "yapping", "Yapping", "action"),
-    ("believe", "lowkey think", "Lowkey think", "action"),
-    ("created", "cooked up", "Cooked up", "action"),
-    ("goodbye", "peace out", "Peace out", "action"),
-    ("praise", "glaze", "Glaze", "action"),
-    ("speech", "yap", "Yap", "action"),
-    ("listen", "yo chat", "Yo chat", "action"),
-    ("agreed", "bet", "Bet", "action"),
-    ("suffer", "tank", "Tank", "action"),
-    ("opposing", "ratioing", "Ratioing", "action"),
-    ("testing", "vibe checking", "Vibe checking", "action"),
-    ("perish", "get ratioed", "Get ratioed", "action"),
-    ("talked", "yapped", "Yapped", "action"),
-    ("think", "lowkey think", "Lowkey think", "action"),
-    ("hello", "yo", "Yo", "action"),
-    ("sleep", "log off", "Log off", "action"),
-    ("talks", "yaps", "Yaps", "action"),
-    ("talk", "yap", "Yap", "action"),
-    ("work", "grind", "Grind", "action"),
-
-    # --- Status, money, drip & lore ---
-    ("intelligent", "big brain", "Big brain", "status"),
-    ("strategy", "meta", "Meta", "status"),
-    ("fashion", "drip", "Drip", "status"),
-    ("welfare", "bag", "Bag", "status"),
-    ("history", "lore", "Lore", "status"),
-    ("fortune", "RNG", "RNG", "status"),
-    ("wealth", "bread", "Bread", "status"),
-    ("outfit", "drip", "Drip", "status"),
-    ("genius", "big brain", "Big brain", "status"),
-    ("money", "bread", "Bread", "status"),
-    ("style", "drip", "Drip", "status"),
-    ("smart", "big brain", "Big brain", "status"),
-
-    # --- Wins, losses, crises & civics ---
+    # === CIVICS, GOVERNMENT, LAW & ECONOMY ===
+    ("disinformation", "pure cap", "Pure cap", "civics"),
+    ("misinformation", "fake lore", "Fake lore", "civics"),
+    ("administration", "mod team", "Mod team", "civics"),
     ("constitution", "server rules", "Server rules", "civics"),
+    ("negotiations", "deal cooking", "Deal cooking", "civics"),
+    ("regulations", "nerfs", "Nerfs", "civics"),
+    ("legislation", "new patch", "New patch", "civics"),
+    ("catastrophe", "total wipeout", "Total wipeout", "civics"),
+    ("adversaries", "opps", "Opps", "civics"),
     ("government", "mods", "Mods", "civics"),
+    ("regulation", "nerf", "Nerf", "civics"),
+    ("propaganda", "glaze campaign", "Glaze campaign", "civics"),
+    ("corruption", "rigged RNG", "Rigged RNG", "civics"),
+    ("bipartisan", "cross-server", "Cross-server", "civics"),
+    ("inflation", "cooked prices", "Cooked prices", "civics"),
+    ("diplomacy", "rizz", "Rizz", "civics"),
+    ("democracy", "chat votes", "Chat votes", "civics"),
+    ("taxpayers", "subscribers", "Subscribers", "civics"),
+    ("sanctions", "timeout", "Timeout", "civics"),
+    ("committee", "groupchat", "Groupchat", "civics"),
+    ("emergency", "canon event", "Canon event", "civics"),
+    ("recession", "economy cooked", "Economy cooked", "civics"),
+    ("penalties", "aura debt", "Aura debt", "civics"),
+    ("adversary", "opp", "Opp", "civics"),
+    ("congress", "the groupchat", "The groupchat", "civics"),
+    ("election", "vibe vote", "Vibe vote", "civics"),
+    ("policies", "patch notes", "Patch notes", "civics"),
+    ("economic", "bread", "Bread", "civics"),
+    ("spending", "bag burning", "Bag burning", "civics"),
+    ("disaster", "massive L", "Massive L", "civics"),
     ("defeated", "cooked", "Cooked", "civics"),
     ("problems", "skill issues", "Skill issues", "civics"),
     ("troubles", "skill issues", "Skill issues", "civics"),
     ("mistakes", "massive Ls", "Massive Ls", "civics"),
+    ("tariffs", "fanum tax", "Fanum tax", "civics"),
+    ("economy", "bread supply", "Bread supply", "civics"),
+    ("scandal", "hot tea", "Hot tea", "civics"),
+    ("penalty", "aura debt", "Aura debt", "civics"),
     ("freedom", "main character energy", "Main character energy", "civics"),
     ("liberty", "main character energy", "Main character energy", "civics"),
     ("country", "server", "Server", "civics"),
@@ -226,20 +159,358 @@ RAW_DICTIONARY: list[tuple[str, str, str, str]] = [
     ("mistake", "massive L", "Massive L", "civics"),
     ("victory", "massive W", "Massive W", "civics"),
     ("success", "massive W", "Massive W", "civics"),
+    ("senate", "council of uncs", "Council of uncs", "civics"),
+    ("policy", "patch notes", "Patch notes", "civics"),
+    ("tariff", "fanum tax", "Fanum tax", "civics"),
+    ("allies", "day ones", "Day ones", "civics"),
+    ("budget", "coin stash", "Coin stash", "civics"),
+    ("refund", "cashback", "Cashback", "civics"),
+    ("errors", "massive Ls", "Massive Ls", "civics"),
     ("nation", "server", "Server", "civics"),
     ("ruined", "cooked", "Cooked", "civics"),
     ("failed", "cooked", "Cooked", "civics"),
     ("crisis", "skill issue", "Skill issue", "civics"),
+    ("taxes", "fanum tax", "Fanum tax", "civics"),
+    ("risks", "red flags", "Red flags", "civics"),
     ("error", "massive L", "Massive L", "civics"),
+    ("veto", "hard ratio", "Hard ratio", "civics"),
+    ("risk", "red flag", "Red flag", "civics"),
+    ("tax", "fanum tax", "Fanum tax", "civics"),
     ("war", "beef", "Beef", "civics"),
+
+    # === PEOPLE, ROLES & HIERARCHY ===
+    ("spokesperson", "official yapper", "Official yapper", "people"),
+    ("billionaires", "mega whales", "Mega whales", "people"),
+    ("politicians", "clout chasers", "Clout chasers", "people"),
+    ("billionaire", "mega whale", "Mega whale", "people"),
+    ("journalists", "tea spillers", "Tea spillers", "people"),
+    ("corporation", "megacorp", "Megacorp", "people"),
+    ("politician", "clout chaser", "Clout chaser", "people"),
+    ("scientists", "big brains", "Big brains", "people"),
+    ("professors", "lore masters", "Lore masters", "people"),
+    ("journalist", "tea spiller", "Tea spiller", "people"),
+    ("supporters", "day ones", "Day ones", "people"),
+    ("colleagues", "the homies", "The homies", "people"),
+    ("secretary", "head mod", "Head mod", "people"),
+    ("officials", "mods", "Mods", "people"),
+    ("engineers", "wizards", "Wizards", "people"),
+    ("scientist", "big brain", "Big brain", "people"),
+    ("professor", "lore master", "Lore master", "people"),
+    ("executive", "top sigma", "Top sigma", "people"),
+    ("followers", "chat", "Chat", "people"),
+    ("colleague", "bro", "Bro", "people"),
+    ("president", "sigma", "Sigma", "people"),
+    ("opponents", "opps", "Opps", "people"),
+    ("strangers", "NPCs", "NPCs", "people"),
+    ("official", "mod", "Mod", "people"),
+    ("engineer", "wizard", "Wizard", "people"),
+    ("students", "fresh spawns", "Fresh spawns", "people"),
+    ("visitors", "chat", "Chat", "people"),
+    ("stranger", "NPC", "NPC", "people"),
+    ("citizens", "chat", "Chat", "people"),
+    ("audience", "chat", "Chat", "people"),
+    ("everyone", "chat", "Chat", "people"),
+    ("opponent", "opp", "Opp", "people"),
+    ("senator", "head unc", "Head unc", "people"),
+    ("experts", "sweats", "Sweats", "people"),
+    ("manager", "guild lead", "Guild lead", "people"),
+    ("founder", "OG dev", "OG dev", "people"),
+    ("student", "fresh spawn", "Fresh spawn", "people"),
+    ("company", "guild", "Guild", "people"),
+    ("villain", "final boss", "Final boss", "people"),
+    ("traitor", "snake", "Snake", "people"),
+    ("friends", "homies", "Homies", "people"),
+    ("leaders", "sigmas", "Sigmas", "people"),
+    ("fathers", "OGs", "OGs", "people"),
+    ("enemies", "opps", "Opps", "people"),
+    ("cowards", "NPCs", "NPCs", "people"),
+    ("expert", "sweat", "Sweat", "people"),
+    ("heroes", "goats", "Goats", "people"),
+    ("friend", "bro", "Bro", "people"),
+    ("people", "chat", "Chat", "people"),
+    ("leader", "sigma", "Sigma", "people"),
+    ("queen", "mother", "Mother", "people"),
+    ("enemy", "opp", "Opp", "people"),
+    ("boss", "final boss", "Final boss", "people"),
+    ("team", "squad", "Squad", "people"),
+    ("hero", "goat", "Goat", "people"),
+    ("king", "goat", "Goat", "people"),
+    ("ceo", "goat", "Goat", "people"),
+
+    # === QUALITY, VERDICTS & REACTIONS ===
+    ("extraordinary", "generational", "Generational", "quality"),
+    ("revolutionary", "generational", "Generational", "quality"),
+    ("unprecedented", "never-before-seen", "Never-before-seen", "quality"),
+    ("unacceptable", "instant L", "Instant L", "quality"),
+    ("remarkable", "goated", "Goated", "quality"),
+    ("incredible", "unreal", "Unreal", "quality"),
+    ("disastrous", "beyond cooked", "Beyond cooked", "quality"),
+    ("ridiculous", "clown behavior", "Clown behavior", "quality"),
+    ("productive", "valid", "Valid", "quality"),
+    ("attractive", "valid", "Valid", "quality"),
+    ("excellent", "bussin", "Bussin", "quality"),
+    ("delicious", "bussin", "Bussin", "quality"),
+    ("legendary", "generational", "Generational", "quality"),
+    ("fantastic", "goated", "Goated", "quality"),
+    ("wonderful", "immaculate", "Immaculate", "quality"),
+    ("brilliant", "big brain", "Big brain", "quality"),
+    ("effective", "cracked", "Cracked", "quality"),
+    ("dangerous", "sketchy", "Sketchy", "quality"),
+    ("expensive", "taxed", "Taxed", "quality"),
+    ("impressive", "fire", "Fire", "quality"),
+    ("beautiful", "valid", "Valid", "quality"),
+    ("historic", "canon", "Canon", "quality"),
+    ("gorgeous", "ethereal", "Ethereal", "quality"),
+    ("handsome", "high rizz", "High rizz", "quality"),
+    ("powerful", "overpowered", "Overpowered", "quality"),
+    ("pathetic", "down horrendous", "Down horrendous", "quality"),
+    ("reckless", "unhinged", "Unhinged", "quality"),
+    ("horrible", "cooked", "Cooked", "quality"),
+    ("terrible", "cooked", "Cooked", "quality"),
+    ("mediocre", "mid", "Mid", "quality"),
+    ("dreadful", "mega cooked", "Mega cooked", "quality"),
+    ("amazing", "goated", "Goated", "quality"),
+    ("awesome", "goated", "Goated", "quality"),
+    ("perfect", "peak", "Peak", "quality"),
+    ("classic", "vintage W", "Vintage W", "quality"),
+    ("popular", "trending", "Trending", "quality"),
+    ("tedious", "snoozefest", "Snoozefest", "quality"),
+    ("ancient", "unc-era", "Unc-era", "quality"),
+    ("proper", "valid", "Valid", "quality"),
+    ("strong", "cracked", "Cracked", "quality"),
+    ("famous", "clouted", "Clouted", "quality"),
+    ("absurd", "unhinged", "Unhinged", "quality"),
+    ("boring", "mid", "Mid", "quality"),
+    ("great", "goated", "Goated", "quality"),
+    ("awful", "L", "L", "quality"),
+    ("worst", "bottom tier", "Bottom tier", "quality"),
+    ("cheap", "budget", "Budget", "quality"),
+    ("good", "peak", "Peak", "quality"),
+    ("cool", "fire", "Fire", "quality"),
+    ("weak", "washed", "Washed", "quality"),
+    ("bad", "mid", "Mid", "quality"),
+
+    # === DISCOURSE, INTENSIFIERS & CONNECTORS ===
+    ("unfortunately", "sadly chat", "Sadly chat", "discourse"),
+    ("nevertheless", "still tho", "Still tho", "discourse"),
+    ("fortunately", "thankfully fr", "Thankfully fr", "discourse"),
+    ("furthermore", "on top of that", "On top of that", "discourse"),
+    ("immediately", "right now fr", "Right now fr", "discourse"),
+    ("definitely", "100% fr", "100% fr", "discourse"),
+    ("absolutely", "deadass", "Deadass", "discourse"),
+    ("completely", "straight up", "Straight up", "discourse"),
+    ("eventually", "sooner or later", "Sooner or later", "discourse"),
+    ("ultimately", "at the end fr", "At the end fr", "discourse"),
+    ("constantly", "24/7", "24/7", "discourse"),
+    ("obviously", "literally", "Literally", "discourse"),
+    ("seriously", "deadass", "Deadass", "discourse"),
+    ("extremely", "lowkey", "Lowkey", "discourse"),
+    ("certainly", "100% fr", "100% fr", "discourse"),
+    ("therefore", "so basically", "So basically", "discourse"),
+    ("meanwhile", "in the meantime", "In the meantime", "discourse"),
+    ("allegedly", "supposedly tho", "Supposedly tho", "discourse"),
+    ("actually", "deadass", "Deadass", "discourse"),
+    ("moreover", "plus", "Plus", "discourse"),
+    ("probably", "lowkey", "Lowkey", "discourse"),
+    ("suddenly", "out of nowhere", "Out of nowhere", "discourse"),
+    ("honestly", "ngl", "Ngl", "discourse"),
+    ("clearly", "literally", "Literally", "discourse"),
+    ("however", "nah tho", "Nah tho", "discourse"),
+    ("perhaps", "lowkey maybe", "Lowkey maybe", "discourse"),
+    ("totally", "deadass", "Deadass", "discourse"),
+    ("frankly", "ngl", "Ngl", "discourse"),
+    ("cannot", "literally can’t", "Literally can’t", "discourse"),
+    ("really", "fr fr", "Fr fr", "discourse"),
+    ("indeed", "fr", "Fr", "discourse"),
+    ("truly", "lowkey", "Lowkey", "discourse"),
+    ("very", "mad", "Mad", "discourse"),
+
+    # === TRUTH, TAKES, EVIDENCE & NEWS ===
+    ("announcement", "lore drop", "Lore drop", "truth"),
+    ("controversy", "drama", "Drama", "truth"),
+    ("proposition", "hot take", "Hot take", "truth"),
+    ("allegations", "receipts", "Receipts", "truth"),
+    ("information", "lore", "Lore", "truth"),
+    ("statements", "yap sessions", "Yap sessions", "truth"),
+    ("statement", "yap session", "Yap session", "truth"),
+    ("arguments", "beefs", "Beefs", "truth"),
+    ("briefing", "yap session", "Yap session", "truth"),
+    ("argument", "beef", "Beef", "truth"),
+    ("opinions", "hot takes", "Hot takes", "truth"),
+    ("findings", "receipts", "Receipts", "truth"),
+    ("evidence", "receipts", "Receipts", "truth"),
+    ("opinion", "hot take", "Hot take", "truth"),
+    ("honest", "real", "Real", "truth"),
+    ("rumors", "tea", "Tea", "truth"),
+    ("theory", "headcanon", "Headcanon", "truth"),
+    ("debate", "yap off", "Yap off", "truth"),
+    ("lying", "capping", "Capping", "truth"),
+    ("false", "fake news", "Fake news", "truth"),
+    ("truth", "no cap", "No cap", "truth"),
+    ("rumor", "tea", "Tea", "truth"),
+    ("facts", "real talk", "Real talk", "truth"),
+    ("lies", "caps", "Caps", "truth"),
+    ("true", "real", "Real", "truth"),
+    ("fact", "no cap", "No cap", "truth"),
+    ("lie", "cap", "Cap", "truth"),
+
+    # === VIBES, EMOTIONS & AURA ===
+    ("disappointed", "heartbroken fr", "Heartbroken fr", "vibes"),
+    ("embarrassing", "cringe", "Cringe", "vibes"),
+    ("overwhelmed", "cooked mentally", "Cooked mentally", "vibes"),
+    ("tranquility", "chill vibes", "Chill vibes", "vibes"),
+    ("reputation", "aura", "Aura", "vibes"),
+    ("suspicious", "sus", "Sus", "vibes"),
+    ("determined", "locked in", "Locked in", "vibes"),
+    ("delusional", "delulu", "Delulu", "vibes"),
+    ("conscience", "aura", "Aura", "vibes"),
+    ("outrageous", "unhinged", "Unhinged", "vibes"),
+    ("frustrated", "tilted", "Tilted", "vibes"),
+    ("commitment", "lock-in", "Lock-in", "vibes"),
+    ("dedicated", "locked in", "Locked in", "vibes"),
+    ("committed", "locked in", "Locked in", "vibes"),
+    ("confident", "high aura", "High aura", "vibes"),
+    ("concerned", "lowkey shook", "Lowkey shook", "vibes"),
+    ("exhausted", "battery at 1%", "Battery at 1%", "vibes"),
+    ("charisma", "aura", "Aura", "vibes"),
+    ("presence", "aura", "Aura", "vibes"),
+    ("obsessed", "down bad", "Down bad", "vibes"),
+    ("elevated", "tweaking", "Tweaking", "vibes"),
+    ("outraged", "crashing out", "Crashing out", "vibes"),
+    ("stressed", "tweaking", "Tweaking", "vibes"),
+    ("thrilled", "hyped fr", "Hyped fr", "vibes"),
+    ("respect", "aura", "Aura", "vibes"),
+    ("awkward", "cringe", "Cringe", "vibes"),
+    ("strange", "sus", "Sus", "vibes"),
+    ("focused", "locked in", "Locked in", "vibes"),
+    ("furious", "crashing out", "Crashing out", "vibes"),
+    ("nervous", "shook", "Shook", "vibes"),
+    ("worried", "sweating", "Sweating", "vibes"),
+    ("excited", "hyped", "Hyped", "vibes"),
+    ("insane", "unhinged", "Unhinged", "vibes"),
+    ("scared", "shook", "Shook", "vibes"),
+    ("afraid", "shook", "Shook", "vibes"),
+    ("lonely", "solo queuing", "Solo queuing", "vibes"),
+    ("crazy", "unhinged", "Unhinged", "vibes"),
+    ("weird", "sus", "Sus", "vibes"),
+    ("angry", "pressed", "Pressed", "vibes"),
+    ("upset", "salty", "Salty", "vibes"),
+    ("tired", "drained", "Drained", "vibes"),
+    ("proud", "gassed up", "Gassed up", "vibes"),
+    ("wild", "unhinged", "Unhinged", "vibes"),
+    ("calm", "chill", "Chill", "vibes"),
+    ("mad", "pressed", "Pressed", "vibes"),
+
+    # === ACTIONS, SPEECH, GRIND & GLAZING ===
+    ("complimenting", "glazing", "Glazing", "action"),
+    ("criticizing", "hating on", "Hating on", "action"),
+    ("celebrating", "popping off", "Popping off", "action"),
+    ("understand", "bet", "Bet", "action"),
+    ("struggling", "fighting demons", "Fighting demons", "action"),
+    ("supporting", "backing", "Backing", "action"),
+    ("greetings", "yo", "Yo", "action"),
+    ("attention", "yo chat", "Yo chat", "action"),
+    ("listening", "tuned in", "Tuned in", "action"),
+    ("apologize", "drop an apology", "Drop an apology", "action"),
+    ("defending", "glazing", "Glazing", "action"),
+    ("resigning", "rage quitting", "Rage quitting", "action"),
+    ("cancelled", "ratioed", "Ratioed", "action"),
+    ("confirmed", "vibe checked", "Vibe checked", "action"),
+    ("praising", "glazing", "Glazing", "action"),
+    ("speaking", "yapping", "Yapping", "action"),
+    ("creating", "cooking", "Cooking", "action"),
+    ("building", "cooking", "Cooking", "action"),
+    ("opposing", "ratioing", "Ratioing", "action"),
+    ("canceled", "ratioed", "Ratioed", "action"),
+    ("ignoring", "ghosting", "Ghosting", "action"),
+    ("quitting", "logging off", "Logging off", "action"),
+    ("working", "cooking", "Cooking", "action"),
+    ("talking", "yapping", "Yapping", "action"),
+    ("believe", "lowkey think", "Lowkey think", "action"),
+    ("created", "cooked up", "Cooked up", "action"),
+    ("goodbye", "peace out", "Peace out", "action"),
+    ("testing", "vibe checking", "Vibe checking", "action"),
+    ("condemn", "hard ratio", "Hard ratio", "action"),
+    ("monitor", "lurk on", "Lurk on", "action"),
+    ("winning", "farming Ws", "Farming Ws", "action"),
+    ("failing", "fumbling", "Fumbling", "action"),
+    ("ignored", "ghosted", "Ghosted", "action"),
+    ("praise", "glaze", "Glaze", "action"),
+    ("speech", "yap", "Yap", "action"),
+    ("listen", "yo chat", "Yo chat", "action"),
+    ("agreed", "bet", "Bet", "action"),
+    ("suffer", "tank", "Tank", "action"),
+    ("perish", "get ratioed", "Get ratioed", "action"),
+    ("talked", "yapped", "Yapped", "action"),
+    ("losing", "taking Ls", "Taking Ls", "action"),
+    ("banned", "permbanned", "Permbanned", "action"),
+    ("resign", "rage quit", "Rage quit", "action"),
+    ("ignore", "ghost", "Ghost", "action"),
+    ("cancel", "ratio", "Ratio", "action"),
+    ("think", "lowkey think", "Lowkey think", "action"),
+    ("hello", "yo", "Yo", "action"),
+    ("sleep", "log off", "Log off", "action"),
+    ("talks", "yaps", "Yaps", "action"),
+    ("fired", "voted out", "Voted out", "action"),
+    ("argue", "beef", "Beef", "action"),
+    ("talk", "yap", "Yap", "action"),
+    ("work", "grind", "Grind", "action"),
+    ("quit", "log off", "Log off", "action"),
+
+    # === STATUS, MONEY, DRIP, WORK & LORE ===
+    ("presentation", "yap deck", "Yap deck", "status"),
+    ("intelligent", "big brain", "Big brain", "status"),
+    ("obligations", "side quests", "Side quests", "status"),
+    ("innovation", "new meta", "New meta", "status"),
+    ("technology", "tech stack", "Tech stack", "status"),
+    ("assistance", "a carry", "A carry", "status"),
+    ("discovery", "lore drop", "Lore drop", "status"),
+    ("algorithm", "the algo", "The algo", "status"),
+    ("objective", "win condition", "Win condition", "status"),
+    ("financial", "bread", "Bread", "status"),
+    ("strategy", "meta", "Meta", "status"),
+    ("deadline", "final boss", "Final boss", "status"),
+    ("progress", "motion", "Motion", "status"),
+    ("meetings", "yap sessions", "Yap sessions", "status"),
+    ("fashion", "drip", "Drip", "status"),
+    ("welfare", "bag", "Bag", "status"),
+    ("history", "lore", "Lore", "status"),
+    ("fortune", "RNG", "RNG", "status"),
+    ("revenue", "the bag", "The bag", "status"),
+    ("profits", "pure bread", "Pure bread", "status"),
+    ("mission", "main quest", "Main quest", "status"),
+    ("choices", "plays", "Plays", "status"),
+    ("meeting", "yap session", "Yap session", "status"),
+    ("outlook", "vibe forecast", "Vibe forecast", "status"),
+    ("wealth", "bread", "Bread", "status"),
+    ("outfit", "drip", "Drip", "status"),
+    ("genius", "big brain", "Big brain", "status"),
+    ("profit", "bread", "Bread", "status"),
+    ("salary", "bag", "Bag", "status"),
+    ("income", "bread", "Bread", "status"),
+    ("legacy", "all-time lore", "All-time lore", "status"),
+    ("choice", "play", "Play", "status"),
+    ("update", "patch note", "Patch note", "status"),
+    ("money", "bread", "Bread", "status"),
+    ("style", "drip", "Drip", "status"),
+    ("smart", "big brain", "Big brain", "status"),
+    ("ideas", "plays", "Plays", "status"),
+    ("plans", "plays", "Plays", "status"),
+    ("goals", "side quests", "Side quests", "status"),
+    ("email", "DM", "DM", "status"),
+    ("idea", "play", "Play", "status"),
+    ("plan", "play", "Play", "status"),
+    ("goal", "win condition", "Win condition", "status"),
+    ("data", "receipts", "Receipts", "status"),
 ]
 
-# Deduplicate check and deterministic longest-first ordering
+
 def get_sorted_dictionary() -> list[tuple[str, str, str, str]]:
     seen: set[str] = set()
     entries: list[tuple[str, str, str, str]] = []
     for src, tgt_lo, tgt_cap, cat in RAW_DICTIONARY:
         key = src.lower().strip()
+        assert len(key) >= 2, f"Trigger too short for zblank invariant: {key!r}"
         if key in seen:
             raise ValueError(f"Duplicate dictionary entry: {key!r}")
         seen.add(key)
@@ -438,9 +709,9 @@ def update_name_table(font: TTFont) -> None:
         0: "Copyright 2024 The Geist Project Authors; Brainrot Sans modifications 2026 edeyow (SIL OFL 1.1)",
         1: "Brainrot Sans",
         2: "Regular",
-        3: "1.000;EDYW;BrainrotSans-Regular",
+        3: "1.100;EDYW;BrainrotSans-Regular",
         4: "Brainrot Sans Regular",
-        5: "Version 1.000",
+        5: "Version 1.100",
         6: "BrainrotSans-Regular",
         8: "edeyow (based on Geist by Vercel & Basement.studio)",
         9: "edeyow (based on Geist by Basement.studio, Andrés Briganti, Mateo Zaragoza)",
@@ -455,9 +726,7 @@ def update_name_table(font: TTFont) -> None:
     # Clear existing standard nameIDs (keep any higher IDs like ss01..ss11 UI names)
     name_table.names = [r for r in name_table.names if r.nameID not in entries]
     for name_id, text in entries.items():
-        # Windows Unicode BMP (platformID=3, platEncID=1, langID=0x0409)
         name_table.setName(text, name_id, 3, 1, 0x0409)
-        # macOS Roman (platformID=1, platEncID=0, langID=0)
         try:
             text.encode("mac_roman")
             name_table.setName(text, name_id, 1, 0, 0)
@@ -473,6 +742,11 @@ def generate_fea(
 ) -> str:
     """Generate OpenType Feature File (.fea) for `calt` and `ss12`."""
     cmap = font.getBestCmap()
+    space_g = cmap[ord(" ")]
+    nbsp_g = cmap.get(0x00A0)
+    space_members = [space_g] + ([nbsp_g] if nbsp_g and nbsp_g != space_g else [])
+    comma_g = cmap[ord(",")]
+    semi_g = cmap[ord(";")]
 
     # Build @LETTER class containing every alphabetic glyph in the base font
     letter_glyphs: list[str] = []
@@ -489,8 +763,14 @@ def generate_fea(
     lines.append("languagesystem latn dflt;")
     lines.append("")
 
-    # Letter classes for case-insensitive matching
+    # Letter & space classes for case-insensitive matching (both U+0020 and U+00A0)
     lines.append(f"@LETTER = [{' '.join(letter_glyphs)}];")
+    lines.append(f"@SPACE = [{' '.join(space_members)}];")
+    # @MID_PREV identifies mid-sentence context (preceded by a word, a prior
+    # translated word ending in zblank, a comma, or a semicolon + space) so
+    # mid-sentence capitalized words like "We the People" or "Blessings of Liberty"
+    # flow smoothly in lowercase while sentence starts stay Capitalized.
+    lines.append(f"@MID_PREV = [@LETTER zblank {comma_g} {semi_g}];")
     for ch in "abcdefghijklmnopqrstuvwxyz":
         lo_g = cmap[ord(ch)]
         hi_g = cmap[ord(ch.upper())]
@@ -498,8 +778,7 @@ def generate_fea(
     lines.append("")
 
     # Helper lookup: replace matched continuation characters (chars 1..N-1) with zblank
-    # Covers all lowercase/uppercase ASCII letters + space
-    blank_sources: list[str] = [cmap[ord(" ")]]
+    blank_sources: list[str] = list(space_members)
     for ch in "abcdefghijklmnopqrstuvwxyz":
         blank_sources.append(cmap[ord(ch)])
         blank_sources.append(cmap[ord(ch.upper())])
@@ -509,7 +788,9 @@ def generate_fea(
     lines.append("} to_zblank;")
     lines.append("")
 
-    # Per-entry first-glyph replacement lookups (preserving lowercase vs Capitalized)
+    # Per-entry first-glyph replacement lookups:
+    # - sub_<slug>_lo: always lowercase (used mid-sentence so sentences flow smoothly)
+    # - sub_<slug>: preserves Capitalized at sentence starts / standalone, lowercase otherwise
     for src, _, _, _ in entries:
         slug = slugify(src)
         g_lo, g_cap = glyph_ids[src]
@@ -520,32 +801,40 @@ def generate_fea(
         lines.append(f"    sub {lo_g} by {g_lo};")
         lines.append(f"    sub {hi_g} by {g_cap};")
         lines.append(f"}} sub_{slug};")
+        if g_lo != g_cap:
+            lines.append(f"lookup sub_{slug}_lo {{")
+            lines.append(f"    sub {lo_g} by {g_lo};")
+            lines.append(f"    sub {hi_g} by {g_lo};")
+            lines.append(f"}} sub_{slug}_lo;")
     lines.append("")
 
     # Contextual chaining lookups (longest-first) with strict word-boundary guards
+    # and smooth mid-sentence lowercase context
     ctx_lookup_names: list[str] = []
     for src, _, _, _ in entries:
         slug = slugify(src)
         lk_name = f"ctx_{slug}"
         ctx_lookup_names.append(lk_name)
+        g_lo, g_cap = glyph_ids[src]
 
         tokens: list[str] = []
         for ch in src:
             if ch == " ":
-                tokens.append(cmap[ord(" ")])
+                tokens.append("@SPACE")
             else:
                 tokens.append(f"@L_{ch.upper()}")
 
         marked_ignore = " ".join(f"{tok}'" for tok in tokens)
-        sub_parts = [f"{tokens[0]}' lookup sub_{slug}"]
-        for tok in tokens[1:]:
-            sub_parts.append(f"{tok}' lookup to_zblank")
-        sub_seq = " ".join(sub_parts)
+        tail_sub = " ".join(f"{tok}' lookup to_zblank" for tok in tokens[1:])
+        sub_case = f"{tokens[0]}' lookup sub_{slug} {tail_sub}"
+        sub_lo = f"{tokens[0]}' lookup sub_{slug}_lo {tail_sub}"
 
         lines.append(f"lookup {lk_name} {{")
         lines.append(f"    ignore sub @LETTER {marked_ignore};")
         lines.append(f"    ignore sub {marked_ignore} @LETTER;")
-        lines.append(f"    sub {sub_seq};")
+        if g_lo != g_cap:
+            lines.append(f"    sub @MID_PREV @SPACE {sub_lo};")
+        lines.append(f"    sub {sub_case};")
         lines.append(f"}} {lk_name};")
     lines.append("")
 
@@ -556,8 +845,6 @@ def generate_fea(
     seen_collapse: set[tuple[str, int]] = set()
     for src, _, _, _ in entries:
         n_blanks = len(src) - 1
-        if n_blanks <= 0:
-            continue
         blanks = " ".join(["zblank"] * n_blanks)
         g_lo, g_cap = glyph_ids[src]
         for g in (g_lo, g_cap):
@@ -688,8 +975,6 @@ def build() -> None:
     font["GSUB"] = merge_gsub_prepend(orig_gsub, new_gsub)
 
     # 6. Build COLRv0 + CPAL v1 (Light & Dark electric violet/magenta palettes)
-    # Palette 0 (Light background): high-contrast Electric Violet (#9333EA) & Electric Magenta (#C026D3)
-    # Palette 1 (Dark background):  luminous Electric Violet (#C084FC) & Electric Magenta (#F0ABFC)
     palettes = [
         [hex_to_rgba("#9333EA"), hex_to_rgba("#C026D3")],
         [hex_to_rgba("#C084FC"), hex_to_rgba("#F0ABFC")],
@@ -718,24 +1003,21 @@ def build() -> None:
 
     font.save(str(ttf_path))
 
-    # Reload TTF cleanly to write WOFF2
     woff_font = TTFont(str(ttf_path))
     woff_font.flavor = "woff2"
     woff_font.save(str(woff2_path))
 
-    # Copy artifacts to docs/ and OFL.txt to repo root + docs/
     shutil.copy2(ttf_path, DOCS_DIR / ttf_path.name)
     shutil.copy2(woff2_path, DOCS_DIR / woff2_path.name)
     shutil.copy2(ofl_path, ROOT / "OFL.txt")
     shutil.copy2(ofl_path, DOCS_DIR / "OFL.txt")
 
-    # Export canonical dictionary JSON for docs/ landing page & tests
     dict_payload = {
         "name": "Brainrot Sans",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "entryCount": len(entries),
         "features": {
-            "calt": "Live formal-English to brainrot contextual translation (on by default)",
+            "calt": "Live formal-English to brainrot contextual translation with smooth sentence-flow capitalization (on by default)",
             "ss12": "Highlight translated brainrot words & phrases in electric violet/magenta (COLRv0/CPAL)",
         },
         "palettes": {

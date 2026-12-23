@@ -6,20 +6,17 @@ Checks:
 1. Both .ttf and .woff2 load cleanly in fontTools, with valid COLRv0, CPAL v1,
    GSUB (calt + ss12 + preserved Geist liga), GPOS, GDEF, and name tables.
 2. Every single dictionary entry fires in lowercase, Title Case, and UPPERCASE
-   when `calt=1`, and does NOT fire when `calt=0`.
-3. Multi-word phrase priority beats shorter component words (e.g., "to be honest"
-   beats "honest", "very good" beats "very" + "good", "pay attention" beats "attention").
-4. Strict word-boundary false-positive controls do NOT misfire ("unbelievable" /
-   "client" vs "lie", "goodness" vs "good", "workingman" vs "work"/"working",
-   "friendship" vs "friend", "kingdom" vs "king", "standard", "made" vs "mad",
-   "forward" / "award" vs "war", "school" vs "cool", "badge" vs "bad",
-   "stalk" vs "talk", "untruthful" vs "truth", etc.), while punctuation &
-   possessives ("good.", "(really!)", "friend's", "nation's") DO fire cleanly.
-5. `ss12=1` switches every translated `rot.*` glyph to its `.colr` COLRv0 alternate,
-   and every `.colr` glyph exists in COLR with valid CPAL palette indices.
-6. Full famous preset paragraphs (US Constitution Preamble, Gettysburg Address,
-   Hamlet, Steve Jobs iPhone Keynote, Formal Resignation Email, Academic Abstract)
-   shape cleanly and print readable brainrot output.
+   when `calt=1` (collapsing to a single ligature glyph with zero leftover zblanks),
+   and does NOT fire when `calt=0`.
+3. Smooth sentence-flow capitalization: mid-sentence capitalized words (e.g.
+   "We the People", "Blessings of Liberty", "The Federal Reserve", "Great War",
+   "Hello, Friends") flow smoothly in lowercase, while sentence starts
+   ("People of...", "Done. Good...", "Wait! Really?") stay Capitalized.
+4. Strict word-boundary false-positive controls do NOT misfire, while punctuation
+   and possessives ("friend's", "nation's", "leader's") fire cleanly.
+5. `ss12=1` switches every translated `rot.*` glyph to its `.colr` COLRv0 alternate.
+6. All 6 classic presets AND 6 US Government X Posts / Public Statements shape
+   cleanly and print readable, smooth brainrot output.
 
 Usage:
     uv run --with fonttools --with brotli --with uharfbuzz python test_font.py
@@ -73,7 +70,7 @@ PRESETS: dict[str, str] = {
         "and I have immense respect for my friends here. However, there is a serious problem "
         "with our current strategy, and regarding the terrible decisions being made, I disagree. "
         "For example, praising mediocre work while calling honest feedback a weird mistake is crazy. "
-        "In conclusion, I cannot continue in this boring environment. Thank you, and goodbye."
+        "In conclusion, I cannot continue in this boring environment. Best regards, and goodbye."
     ),
     "Academic Abstract": (
         "In this paper, we examine whether artificial intelligence is actually intelligent or "
@@ -84,13 +81,50 @@ PRESETS: dict[str, str] = {
     ),
 }
 
+US_GOV_POSTS: dict[str, str] = {
+    "@federalreserve — FOMC Statement": (
+        "Recent indicators suggest that economic activity has continued to expand at a solid pace. "
+        "Inflation remains somewhat elevated, and the Committee is strongly committed to returning "
+        "inflation to its 2 percent objective. In assessing the appropriate stance of monetary policy, "
+        "the Committee will continue to monitor incoming information for the economic outlook. "
+        "We are prepared to adjust policy if risks emerge."
+    ),
+    "@WhiteHouse — Official Statement": (
+        "Today, the President delivered a historic statement on the economy, national security, "
+        "and bipartisan legislation in Congress. Our administration is working tirelessly for "
+        "citizens and taxpayers across the nation. Make no mistake: our strategy is delivering "
+        "real progress, lowering taxes, and defending American freedom."
+    ),
+    "@NASA — Webb Telescope Discovery": (
+        "Breaking news! Our scientists and engineers have confirmed a remarkable discovery using "
+        "the James Webb Space Telescope. These incredible findings reveal ancient galaxies from "
+        "the earliest era of cosmic history. Our brilliant team is focused on the next mission "
+        "to explore the universe. Truly amazing work!"
+    ),
+    "@IRSnews — Tax Season Reminder": (
+        "Attention taxpayers: the federal tax deadline is approaching fast. Please review your "
+        "financial records, report all income accurately, and avoid common mistakes that can delay "
+        "your refund. If you need assistance, our official website has helpful guidance. Remember, "
+        "ignoring your obligations can result in serious penalties."
+    ),
+    "@StateDept — Press Briefing": (
+        "Earlier today, the Secretary held a productive meeting with foreign leaders to discuss "
+        "regional stability, diplomacy, and ongoing negotiations. We condemn reckless actions by "
+        "hostile adversaries and reaffirm our commitment to peace, freedom, and international "
+        "allies. A full transcript of the press briefing is now available."
+    ),
+    "@NatlParkService — Wildlife Advisory": (
+        "Public statement for all visitors: please do not approach wild bears for a photograph. "
+        "They are not your friends, they are very fast, and this is obviously a terrible idea. "
+        "Keep a safe distance, show respect for nature, and make smart choices so your trip "
+        "does not turn into a terrible emergency. Good luck out there!"
+    ),
+}
+
 FALSE_POSITIVE_CONTROLS = [
-    # Controls that MUST NOT trigger any rot.* glyph
     "client",
-    "allies",
     "relies",
     "outlier",
-    "neighborhood",
     "goodness",
     "standard",
     "workingman",
@@ -141,11 +175,9 @@ FALSE_POSITIVE_CONTROLS = [
     "stylish",
     "wealthy",
     "moneyed",
-    "errors",
     "problematic",
     "victorious",
     "successful",
-    "honestly",
     "dishonest",
     "trueness",
     "falsely",
@@ -169,7 +201,16 @@ FALSE_POSITIVE_CONTROLS = [
     "respectful",
     "disrespect",
     "disrespectful",
-    "presencex",
+    "taxation",
+    "taxi",
+    "planner",
+    "planet",
+    "plant",
+    "bossy",
+    "teamwork",
+    "risky",
+    "calmly",
+    "calmer",
 ]
 
 
@@ -246,7 +287,6 @@ def run_tests() -> None:
     assert tt_ttf["CPAL"].version == 1 and len(tt_ttf["CPAL"].palettes) == 2, "CPAL v1 light/dark palettes missing"
     assert tt_ttf["COLR"].version == 0, "Expected COLRv0"
 
-    # Re-serialize WOFF2 -> TTF in memory to confirm WOFF2 decompresses & shapes identically
     woff2_as_ttf = io.BytesIO()
     tt_woff2.flavor = None
     tt_woff2.save(woff2_as_ttf)
@@ -255,13 +295,11 @@ def run_tests() -> None:
     hb_woff2, glyph_order_w, _ = load_hb_font(woff2_as_ttf.getvalue())
     assert glyph_order == glyph_order_w
 
-    # Build lookup from rot glyph -> visible target text
     rot_to_text: dict[str, str] = {}
     for e in entries:
         rot_to_text[e["glyph"]] = e["target"]
         rot_to_text[e["glyphCap"]] = e["targetCap"]
 
-    # Check COLR coverage for every rot glyph
     colr_map = tt_ttf["COLR"].ColorLayers
     for e in entries:
         for gn in (e["glyph"], e["glyphCap"]):
@@ -271,48 +309,35 @@ def run_tests() -> None:
             assert len(layers) == 1 and layers[0].name == gn
             assert layers[0].colorID in (0, 1)
 
-    # 2. Verify EVERY dictionary entry fires with calt=1 (lower, Title, UPPER) and NOT with calt=0
-    print("Testing all dictionary entries (calt=1, calt=0, ss12=1, case variants, TTF & WOFF2)...")
+    # 2. Verify EVERY dictionary entry fires with calt=1 (single collapsed glyph) and NOT with calt=0
+    print(f"Testing all {len(entries)} dictionary entries (calt=1, calt=0, ss12=1, case variants, TTF & WOFF2)...")
     for e in entries:
         src = e["source"]
         g_lo = e["glyph"]
         g_cap = e["glyphCap"]
 
-        # Lowercase with calt=1 -> single collapsed ligature glyph (zero leftover zblanks)
         gs_lo = shape_glyphs(hb_ttf, glyph_order, src, {"calt": True, "liga": True, "ss12": False})
-        assert gs_lo == [g_lo], (
-            f"Lowercase failed for {src!r}: expected [{g_lo}], got {gs_lo}"
-        )
+        assert gs_lo == [g_lo], f"Lowercase failed for {src!r}: expected [{g_lo}], got {gs_lo}"
 
-        # WOFF2 matches TTF identically
         gs_lo_w = shape_glyphs(hb_woff2, glyph_order, src, {"calt": True, "liga": True, "ss12": False})
         assert gs_lo == gs_lo_w, f"WOFF2 mismatch for {src!r}"
 
-        # Title Case with calt=1
         src_title = src[0].upper() + src[1:]
         gs_title = shape_glyphs(hb_ttf, glyph_order, src_title, {"calt": True, "liga": True, "ss12": False})
-        assert gs_title == [g_cap], (
-            f"Title case failed for {src_title!r}: expected [{g_cap}], got {gs_title}"
-        )
+        assert gs_title == [g_cap], f"Title case failed for {src_title!r}: expected [{g_cap}], got {gs_title}"
 
-        # ALL CAPS with calt=1
         src_upper = src.upper()
         gs_upper = shape_glyphs(hb_ttf, glyph_order, src_upper, {"calt": True, "liga": True, "ss12": False})
-        assert gs_upper == [g_cap], (
-            f"UPPERCASE failed for {src_upper!r}: expected [{g_cap}], got {gs_upper}"
-        )
+        assert gs_upper == [g_cap], f"UPPERCASE failed for {src_upper!r}: expected [{g_cap}], got {gs_upper}"
 
-        # calt=0 MUST NOT substitute
         gs_off = shape_glyphs(hb_ttf, glyph_order, src, {"calt": False, "liga": True, "ss12": False})
         assert not any(g.startswith("rot.") or g == "zblank" for g in gs_off), (
             f"calt=0 unexpectedly fired for {src!r}: {gs_off}"
         )
 
-        # ss12=1 MUST switch to single .colr glyph
         gs_colr = shape_glyphs(hb_ttf, glyph_order, src, {"calt": True, "liga": True, "ss12": True})
         assert gs_colr == [f"{g_lo}.colr"], f"ss12=1 failed for {src!r}: got {gs_colr}"
 
-        # Punctuation adjacency MUST still fire with zero trailing zblanks
         gs_punct = shape_glyphs(hb_ttf, glyph_order, f"({src}.)", {"calt": True, "liga": True})
         assert gs_punct == ["parenleft", g_lo, "period", "parenright"], (
             f"Punctuation-wrapped {src!r} failed: {gs_punct}"
@@ -320,40 +345,71 @@ def run_tests() -> None:
 
     print(f"  PASS: All {len(entries)} entries verified (lower/Title/UPPER, calt=0, ss12=1, punctuation, WOFF2).")
 
-    # 3. Verify ligature-containing trigger words (tt, fi, ff, fl) fire even with liga=1
-    liga_edge_words = ["attention", "beautiful", "really", "actually", "excellent", "different"]
-    for w in ["attention", "beautiful", "excellent"]:
+    # 3. Verify smooth mid-sentence lowercase vs sentence-start capitalization
+    case_flow_tests = [
+        ("We the People", "We the chat"),
+        ("People of the world", "Chat of the world"),
+        ("Blessings of Liberty", "Blessings of main character energy"),
+        ("Liberty for all", "Main character energy for all"),
+        ("The Federal Reserve", "The money printer"),
+        ("Federal Reserve meets", "Money printer meets"),
+        ("Done. Good news.", "Done. Peak news."),
+        ("Hello, Friends!", "Yo, homies!"),
+        ("Great War", "Goated beef"),
+        ("establish this Constitution", "establish this server rules"),
+        # U+00A0 no-break space support (prevents mid-sentence capitals & split phrases)
+        ("Blessings of\u00A0Liberty", "Blessings of\u00A0main character energy"),
+        ("very\u00A0good", "absolute cinema"),
+        ("The\u00A0Federal\u00A0Reserve", "The\u00A0money printer"),
+    ]
+    for raw, expected in case_flow_tests:
+        gs = shape_glyphs(hb_ttf, glyph_order, raw, {"calt": True, "liga": True, "ss12": False})
+        rendered = decode_shaped_text(gs, rev_cmap, rot_to_text)
+        assert rendered == expected, f"Smooth case flow failed on {raw!r}: expected {expected!r}, got {rendered!r}"
+    print(f"  PASS: All {len(case_flow_tests)} smooth sentence-flow capitalization checks passed.")
+
+    # 4. Verify ligature-containing trigger words + preserved Geist base ligatures
+    for w in ["attention", "beautiful", "excellent", "inflation", "official"]:
         gs = shape_glyphs(hb_ttf, glyph_order, w, {"calt": True, "liga": True})
-        assert gs[0].startswith("rot."), f"Ligature interfered with {w!r}: {gs}"
-    # And confirm regular non-translated words STILL get Geist ligatures!
+        assert len(gs) == 1 and gs[0].startswith("rot."), f"Ligature interfered with {w!r}: {gs}"
     gs_first = shape_glyphs(hb_ttf, glyph_order, "first flag effort matter ->", {"calt": True, "liga": True})
     assert "fi" in gs_first and "fl" in gs_first and "f_f.liga" in gs_first and "t_t.liga" in gs_first, (
         f"Base Geist ligatures broken: {gs_first}"
     )
     print("  PASS: calt runs before liga without breaking Geist's fi/fl/ff/tt ligatures.")
 
-    # 4. Verify false-positive controls do NOT misfire
+    # 5. Verify false-positive controls do NOT misfire
     for ctrl in FALSE_POSITIVE_CONTROLS:
         gs = shape_glyphs(hb_ttf, glyph_order, ctrl, {"calt": True, "liga": True, "ss12": True})
         rot_hits = [g for g in gs if g.startswith("rot.") or g == "zblank"]
         assert not rot_hits, f"FALSE POSITIVE on {ctrl!r}: shaped to {gs}"
-    # Verify possessive forms DO fire cleanly
     for poss, expected in [("friend's", "bro's"), ("nation's", "server's"), ("leader's", "sigma's")]:
         gs = shape_glyphs(hb_ttf, glyph_order, poss, {"calt": True, "liga": True})
         rendered = decode_shaped_text(gs, rev_cmap, rot_to_text)
         assert rendered == expected, f"Possessive {poss!r} expected {expected!r}, got {rendered!r}"
     print(f"  PASS: All {len(FALSE_POSITIVE_CONTROLS)} word-boundary false-positive controls clean.")
 
-    # 5. Render and print all 6 famous presets (with ss12 highlights shown in [brackets])
+    # 6. Render and print all classic presets + US Gov X posts
     print("\n" + "=" * 76)
-    print("PRESET RENDERINGS (calt=1, ss12=1 — [bracketed] = electric violet/magenta)")
+    print("CLASSIC PRESETS (calt=1, ss12=1)")
     print("=" * 76)
     for title, text in PRESETS.items():
         gs = shape_glyphs(hb_ttf, glyph_order, text, {"calt": True, "liga": True, "ss12": True})
         rendered = decode_shaped_text(gs, rev_cmap, rot_to_text)
         colr_count = sum(1 for g in gs if g.endswith(".colr"))
-        assert colr_count >= 4, f"Preset {title!r} had too few brainrot hits ({colr_count})"
-        print(f"\n### {title} ({colr_count} brainrot swaps)")
+        assert colr_count >= 6, f"Preset {title!r} had too few brainrot hits ({colr_count})"
+        print(f"\n### {title} ({colr_count} swaps)")
+        print(rendered)
+
+    print("\n" + "=" * 76)
+    print("US GOVERNMENT X POSTS & PUBLIC STATEMENTS (calt=1, ss12=1)")
+    print("=" * 76)
+    for title, text in US_GOV_POSTS.items():
+        gs = shape_glyphs(hb_ttf, glyph_order, text, {"calt": True, "liga": True, "ss12": True})
+        rendered = decode_shaped_text(gs, rev_cmap, rot_to_text)
+        colr_count = sum(1 for g in gs if g.endswith(".colr"))
+        assert colr_count >= 8, f"US Gov Post {title!r} had too few brainrot hits ({colr_count})"
+        print(f"\n### {title} ({colr_count} swaps)")
         print(rendered)
 
     print("\n" + "=" * 76)

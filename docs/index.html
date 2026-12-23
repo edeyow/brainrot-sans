@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brainrot Sans: the font that translates formal English into brainrot</title>
-<meta name="description" content="An OpenType font that turns formal English into internet brainrot as you type. 168 rules, no JavaScript, and your text never changes.">
+<meta name="description" content="An OpenType font that turns formal English into internet brainrot as you type. 427 rules, no JavaScript, and your text never changes.">
 <meta name="theme-color" content="#FAFAFA">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://edeyow.github.io/brainrot-sans/">
@@ -30,7 +30,7 @@
 
 <header class="bar" id="top">
   <a class="bar-mark plain" href="#top">Brainrot Sans</a>
-  <p class="bar-meta">BR-01 · 168 RULES · 53 KB WOFF2</p>
+  <p class="bar-meta">BR-01 · 427 RULES · 97 KB WOFF2</p>
 
   <div class="bar-switches" role="group" aria-label="Font features">
     <button class="switch switch--master" type="button" data-toggle="calt" aria-pressed="true">
@@ -59,7 +59,7 @@
     <h1 class="bs" id="hero-title"><span>Citizens</span>, a <span>remarkable</span> typeface for <span>leaders</span> of <span>good</span> <span>reputation</span>.</h1>
 
     <div class="hero-text">
-      <p class="lead bs">To be honest, most typefaces are boring. This one is truly excellent. It was drawn for intelligent people with immense respect for history, beautiful proportions and good manners.</p>
+      <p class="lead bs"><span class="ph">To be honest</span>, most typefaces are boring. This one is truly excellent. It was drawn for intelligent people with immense respect for history, beautiful proportions and good manners.</p>
       <p class="aside plain">The headline and every paragraph here are written in formal English. The font swaps words as it draws them, with no JavaScript. Switch off <code>calt</code> and the original comes back.</p>
     </div>
   </section>
@@ -67,17 +67,27 @@
   <section class="play" id="specimen" aria-labelledby="play-title">
     <div class="play-head">
       <h2 class="bs" id="play-title">Please compose something intelligent.</h2>
-      <p class="bs">Visitors are encouraged to pay attention, and to think before speaking.</p>
+      <p class="bs">Visitors are encouraged to think before speaking.</p>
     </div>
 
-    <div class="play-frame" id="frame">
-      <div class="presets" role="group" aria-label="Sample texts" id="presets">
-        <button type="button" class="pill" data-preset="constitution" aria-pressed="false">US Constitution</button>
-        <button type="button" class="pill" data-preset="gettysburg" aria-pressed="false">Gettysburg Address</button>
-        <button type="button" class="pill" data-preset="hamlet" aria-pressed="false">Hamlet</button>
-        <button type="button" class="pill" data-preset="keynote" aria-pressed="true">Steve Jobs Keynote</button>
-        <button type="button" class="pill" data-preset="resignation" aria-pressed="false">Resignation Email</button>
-        <button type="button" class="pill" data-preset="abstract" aria-pressed="false">Academic Abstract</button>
+    <div class="play-frame" id="frame" tabindex="-1">
+      <div class="presets" id="presets">
+        <div class="preset-row" role="group" aria-labelledby="presets-classics">
+          <span class="preset-label" id="presets-classics">Classics</span>
+          <button type="button" class="pill" data-preset="constitution" aria-pressed="false">US Constitution</button>
+          <button type="button" class="pill" data-preset="gettysburg" aria-pressed="false">Gettysburg Address</button>
+          <button type="button" class="pill" data-preset="hamlet" aria-pressed="false">Hamlet</button>
+          <button type="button" class="pill" data-preset="keynote" aria-pressed="true">Steve Jobs Keynote</button>
+          <button type="button" class="pill" data-preset="resignation" aria-pressed="false">Resignation Email</button>
+          <button type="button" class="pill" data-preset="abstract" aria-pressed="false">Academic Abstract</button>
+        </div>
+        <div class="preset-row" role="group" aria-labelledby="presets-gov">
+          <span class="preset-label" id="presets-gov">US Gov</span>
+          <button type="button" class="pill" data-preset="fed" aria-pressed="false">Fed FOMC</button>
+          <button type="button" class="pill" data-preset="whitehouse" aria-pressed="false">White House</button>
+          <button type="button" class="pill" data-preset="nasa" aria-pressed="false">NASA Webb</button>
+          <button type="button" class="pill" data-preset="irs" aria-pressed="false">IRS Notice</button>
+        </div>
       </div>
 
       <label class="sr" for="editor">Specimen text. Type formal English here.</label>
@@ -110,14 +120,156 @@
     </div>
   </section>
 
+  <section class="feed" id="feed" aria-labelledby="feed-title">
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+      <symbol id="i-gov" viewBox="0 0 22 22"><path fill="currentColor" d="M11 2.4A3.6 3.6 0 0 1 17.08 4.92A3.6 3.6 0 0 1 19.6 11A3.6 3.6 0 0 1 17.08 17.08A3.6 3.6 0 0 1 11 19.6A3.6 3.6 0 0 1 4.92 17.08A3.6 3.6 0 0 1 2.4 11A3.6 3.6 0 0 1 4.92 4.92A3.6 3.6 0 0 1 11 2.4z"/><path class="gov-tick" fill="none" stroke-width="2" d="M7 11.3l2.7 2.7 5.3-5.7"/></symbol>
+      <symbol id="i-reply" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M2 2.6h12v8.8H7.6L4.4 14v-2.6H2z"/></symbol>
+      <symbol id="i-repost" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M1.2 5.6l2.6-2.6 2.6 2.6M3.8 3.2v9.2h5M14.8 10.4L12.2 13l-2.6-2.6M12.2 12.8V3.6h-5"/></symbol>
+      <symbol id="i-like" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M8 13.6L2.6 8.2a3.3 3.3 0 0 1 0-4.7 3.3 3.3 0 0 1 4.7 0L8 4.2l.7-.7a3.3 3.3 0 0 1 4.7 0 3.3 3.3 0 0 1 0 4.7z"/></symbol>
+    </svg>
+
+    <div class="feed-head">
+      <h2 class="bs" id="feed-title">Attention. <br>The officials are speaking.</h2>
+      <p class="bs">Six official accounts discuss the economy, taxes, diplomacy and wild bears.</p>
+    </div>
+
+    <div class="feed-frame">
+      <div class="feed-bar">
+        <div class="feed-switches" role="group" aria-label="Font features for the six posts">
+          <button class="switch switch--master" type="button" data-toggle="calt" aria-pressed="true">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-name">Brainrot</span>
+            <span class="tag">calt</span>
+          </button>
+          <button class="switch" type="button" data-toggle="ss12" aria-pressed="true">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-name">Highlight</span>
+            <span class="tag">ss12</span>
+          </button>
+        </div>
+        <p class="feed-state" aria-hidden="true"><span class="when-on">All six posts in brainrot</span><span class="when-off">All six posts in formal English</span></p>
+      </div>
+      <div class="posts">
+        <article class="post" aria-labelledby="name-fed">
+          <header class="post-head">
+            <span class="post-avatar" aria-hidden="true">Fed</span>
+            <h3 class="post-name"><span class="bs" id="name-fed"><span class="ph">Federal Reserve</span></span><svg class="gov" viewBox="0 0 22 22" width="20" height="20" role="img" aria-label="Government checkmark"><use href="#i-gov"/></svg></h3>
+            <p class="post-handle">@federalreserve · 2:00 PM</p>
+          </header>
+          <p class="post-text bs" id="post-fed">Recent indicators suggest that economic activity has continued to expand at a solid pace. Inflation remains somewhat elevated, and <span class="ph">the Committee</span> is <span class="ph">strongly committed</span> to returning inflation to its 2 percent objective. In assessing the appropriate stance of <span class="ph">monetary policy</span>, <span class="ph">the Committee</span> will continue to monitor incoming information for the economic outlook. We are prepared to adjust policy if risks emerge.</p>
+          <p class="post-meta">FOMC statement · Sample post</p>
+          <footer class="post-foot">
+            <ul class="post-stats">
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-reply"/></svg>2.4K<span class="sr"> replies</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-repost"/></svg>5.1K<span class="sr"> reposts</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-like"/></svg>18K<span class="sr"> likes</span></li>
+            </ul>
+            <button type="button" class="btn" data-try="post-fed" aria-label="Try in playground: Federal Reserve">Try in playground</button>
+          </footer>
+        </article>
+
+        <article class="post" aria-labelledby="name-whitehouse">
+          <header class="post-head">
+            <span class="post-avatar" aria-hidden="true">WH</span>
+            <h3 class="post-name"><span class="bs" id="name-whitehouse">The <span class="ph">White House</span></span><svg class="gov" viewBox="0 0 22 22" width="20" height="20" role="img" aria-label="Government checkmark"><use href="#i-gov"/></svg></h3>
+            <p class="post-handle">@WhiteHouse · 4:32 PM</p>
+          </header>
+          <p class="post-text bs" id="post-whitehouse">Today, <span class="ph">the President</span> delivered a historic statement on the economy, <span class="ph">national security</span>, and bipartisan legislation <span class="ph">in Congress</span>. Our administration is working tirelessly for citizens and taxpayers across the nation. <span class="ph">Make no mistake</span>: our strategy is delivering real progress, lowering taxes, and defending American freedom.</p>
+          <p class="post-meta">Official statement · Sample post</p>
+          <footer class="post-foot">
+            <ul class="post-stats">
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-reply"/></svg>14K<span class="sr"> replies</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-repost"/></svg>9.8K<span class="sr"> reposts</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-like"/></svg>41K<span class="sr"> likes</span></li>
+            </ul>
+            <button type="button" class="btn" data-try="post-whitehouse" aria-label="Try in playground: The White House">Try in playground</button>
+          </footer>
+        </article>
+
+        <article class="post" aria-labelledby="name-nasa">
+          <header class="post-head">
+            <span class="post-avatar" aria-hidden="true">NASA</span>
+            <h3 class="post-name"><span class="bs" id="name-nasa">NASA</span><svg class="gov" viewBox="0 0 22 22" width="20" height="20" role="img" aria-label="Government checkmark"><use href="#i-gov"/></svg></h3>
+            <p class="post-handle">@NASA · 11:02 AM</p>
+          </header>
+          <p class="post-text bs" id="post-nasa"><span class="ph">Breaking news</span>! Our scientists and engineers have confirmed a remarkable discovery using the James Webb Space Telescope. These incredible findings reveal ancient galaxies from the earliest era of cosmic history. Our brilliant team is focused on the next mission to explore the universe. Truly amazing work!</p>
+          <p class="post-meta">Webb telescope discovery · Sample post</p>
+          <footer class="post-foot">
+            <ul class="post-stats">
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-reply"/></svg>1.9K<span class="sr"> replies</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-repost"/></svg>22K<span class="sr"> reposts</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-like"/></svg>163K<span class="sr"> likes</span></li>
+            </ul>
+            <button type="button" class="btn" data-try="post-nasa" aria-label="Try in playground: NASA">Try in playground</button>
+          </footer>
+        </article>
+
+        <article class="post" aria-labelledby="name-irs">
+          <header class="post-head">
+            <span class="post-avatar" aria-hidden="true">IRS</span>
+            <h3 class="post-name"><span class="bs" id="name-irs">IRS</span><svg class="gov" viewBox="0 0 22 22" width="20" height="20" role="img" aria-label="Government checkmark"><use href="#i-gov"/></svg></h3>
+            <p class="post-handle">@IRSnews · 9:00 AM</p>
+          </header>
+          <p class="post-text bs" id="post-irs"><span class="ph">Attention taxpayers</span>: the federal tax deadline is approaching fast. Please review your financial records, report all income accurately, and avoid common mistakes that can delay your refund. If you need assistance, our official website has helpful guidance. Remember, ignoring your obligations can result in serious penalties.</p>
+          <p class="post-meta">Tax season reminder · Sample post</p>
+          <footer class="post-foot">
+            <ul class="post-stats">
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-reply"/></svg>31K<span class="sr"> replies</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-repost"/></svg>412<span class="sr"> reposts</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-like"/></svg>87<span class="sr"> likes</span></li>
+            </ul>
+            <button type="button" class="btn" data-try="post-irs" aria-label="Try in playground: IRS">Try in playground</button>
+          </footer>
+        </article>
+
+        <article class="post" aria-labelledby="name-state">
+          <header class="post-head">
+            <span class="post-avatar" aria-hidden="true">DOS</span>
+            <h3 class="post-name"><span class="bs" id="name-state">Department of State</span><svg class="gov" viewBox="0 0 22 22" width="20" height="20" role="img" aria-label="Government checkmark"><use href="#i-gov"/></svg></h3>
+            <p class="post-handle">@StateDept · 1:15 PM</p>
+          </header>
+          <p class="post-text bs" id="post-state">Earlier today, <span class="ph">the Secretary</span> held a productive meeting with foreign leaders to discuss regional stability, diplomacy, and ongoing negotiations. We condemn reckless actions by hostile adversaries and reaffirm our commitment to peace, freedom, and international allies. A full transcript of the <span class="ph">press briefing</span> is now available.</p>
+          <p class="post-meta">Press briefing · Sample post</p>
+          <footer class="post-foot">
+            <ul class="post-stats">
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-reply"/></svg>3.2K<span class="sr"> replies</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-repost"/></svg>1.1K<span class="sr"> reposts</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-like"/></svg>4.6K<span class="sr"> likes</span></li>
+            </ul>
+            <button type="button" class="btn" data-try="post-state" aria-label="Try in playground: Department of State">Try in playground</button>
+          </footer>
+        </article>
+
+        <article class="post" aria-labelledby="name-nps">
+          <header class="post-head">
+            <span class="post-avatar" aria-hidden="true">NPS</span>
+            <h3 class="post-name"><span class="bs" id="name-nps">National Park Service</span><svg class="gov" viewBox="0 0 22 22" width="20" height="20" role="img" aria-label="Government checkmark"><use href="#i-gov"/></svg></h3>
+            <p class="post-handle">@NatlParkService · 8:05 AM</p>
+          </header>
+          <p class="post-text bs" id="post-nps"><span class="ph">Public statement</span> for all visitors: please do not approach wild bears for a photograph. They are not your friends, they are very fast, and this is obviously a terrible idea. Keep a safe distance, show respect for nature, and make smart choices so your trip does not turn into a terrible emergency. <span class="ph">Good luck</span> out there!</p>
+          <p class="post-meta">Wildlife advisory · Sample post</p>
+          <footer class="post-foot">
+            <ul class="post-stats">
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-reply"/></svg>5.7K<span class="sr"> replies</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-repost"/></svg>88K<span class="sr"> reposts</span></li>
+              <li><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><use href="#i-like"/></svg>402K<span class="sr"> likes</span></li>
+            </ul>
+            <button type="button" class="btn" data-try="post-nps" aria-label="Try in playground: National Park Service">Try in playground</button>
+          </footer>
+        </article>
+      </div>
+      <p class="feed-note plain">These posts, times and counts are samples, written for this page in the style of official public statements. None of the accounts published them, and no agency is involved. The font draws the translation live, and no script changes the words.</p>
+    </div>
+  </section>
+
   <section class="manifesto" aria-label="Manifesto">
-    <p class="bs">The history of good typography is really a history of focused people working in silence. However, the truth is awkward. Citizens talk, leaders talk, colleagues talk, and yet nobody is listening. To be honest, we think the problem is style.</p>
-    <p class="bs">Brainrot Sans is our strategy. It is a proper Swiss grotesque, built with great respect for Geist, and it translates formal English as you type. The words you wrote stay exactly where you wrote them. In conclusion, this is a victory for freedom.</p>
+    <p class="bs">The history of good typography is actually a history of focused people working in silence. However, the situation is awkward. Citizens talk, leaders talk, colleagues talk, and yet nobody is listening. <span class="ph">To be honest</span>, we think the problem is style.</p>
+    <p class="bs">Brainrot Sans is our strategy. It is a proper Swiss grotesque, built with great respect for Geist, and it translates formal English as you type. The words you wrote stay exactly where you wrote them. <span class="ph">In conclusion</span>, this is a victory for freedom.</p>
   </section>
 
   <section class="dict" id="dictionary" aria-labelledby="dict-title">
     <div class="dict-side">
-      <h2 class="bs" id="dict-title">The constitution, in 168 articles.</h2>
+      <h2 class="bs" id="dict-title">The constitution, in 427 articles.</h2>
       <p class="bs">Every entry is the same word printed twice. The left side is honest. The right side is also honest, but with charisma.</p>
       <p class="fine plain">Both sides hold identical text. Only the <code>calt</code> setting differs. Select an entry to add it to the specimen above.</p>
 
@@ -156,13 +308,14 @@
 
     <div class="cards">
       <article class="card">
-        <h3>01 · GSUB calt</h3>
-        <p class="bs">Longer phrases take priority, so very good is understood as one opinion rather than two. The rules also run ahead of the ligatures in Geist, which would otherwise cause serious problems.</p>
-        <p class="spec">168 chaining contextual lookups, longest first, placed before <code>liga</code>.</p>
+        <h3>01 · GSUB calt, 427 rules</h3>
+        <p class="bs">Longer phrases take priority, so <span class="ph">very good</span> is understood as one opinion rather than two. Capitals survive at the start of a sentence. In the middle of one, the font keeps everything calm.</p>
+        <p class="spec">427 chaining contextual lookups, longest first, placed before <code>liga</code>. After <code>@MID_PREV space</code>, a capital is drawn in lowercase.</p>
         <dl class="fig fig-order">
           <div><dt>very</dt><dd class="rot">very</dd></div>
           <div><dt>good</dt><dd class="rot">good</dd></div>
           <div><dt>very good</dt><dd class="rot">very good</dd></div>
+          <div><dt>People, the People</dt><dd class="rot">People, the People</dd></div>
         </dl>
       </article>
 
@@ -178,15 +331,15 @@
       </article>
 
       <article class="card">
-        <h3>03 · Composite glyphs + zblank</h3>
-        <p class="bs">Each translation is one glyph with proper spacing. It replaces the first letter, and the letters after it shrink to zero width. The text is never touched, so a copy always tells the truth.</p>
-        <p class="spec">TrueType composites named <code>rot.*</code>, kerned by HarfBuzz.</p>
+        <h3>03 · Composite glyphs + ligature collapse</h3>
+        <p class="bs">Each translation is one proper glyph. It replaces the first letter, the letters after it turn blank, and a ligature absorbs the whole row, including any spaces. The text is never touched, so a copy is always honest.</p>
+        <p class="spec">TrueType composites named <code>rot.*</code>. A type 4 ligature turns <code>rot.of_course</code> and 8 <code>zblank</code> into one glyph, 1508 units wide.</p>
         <div class="fig fig-run">
-          <table aria-label="How the word history is stored and drawn">
+          <table aria-label="How the phrase of course is stored, swapped and collapsed">
             <tbody>
-              <tr><th scope="row">Text</th><td>h</td><td>i</td><td>s</td><td>t</td><td>o</td><td>r</td><td>y</td></tr>
-              <tr class="run-drawn"><th scope="row">Drawn</th><td class="rot">history</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Width</th><td>1724</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">Text</th><td>o</td><td>f</td><td><span aria-hidden="true">␣</span><span class="sr">space</span></td><td>c</td><td>o</td><td>u</td><td>r</td><td>s</td><td>e</td></tr>
+              <tr class="run-drawn"><th scope="row">Swap</th><td class="rot">of course</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr class="run-drawn"><th scope="row">Collapse</th><td class="rot" colspan="9">of course</td></tr>
             </tbody>
           </table>
         </div>
@@ -230,8 +383,8 @@
       <h2 class="bs" id="get-title">Keep your money. The font is free.</h2>
       <p class="bs">Citizens may use it for working, speaking and testing, on the web or on the desktop. We cannot accept responsibility for your reputation.</p>
       <ul class="files">
-        <li><a href="./BrainrotSans-Regular.woff2" download><span class="plain">Web font</span><span>.woff2</span><span>53 KB</span></a></li>
-        <li><a href="./BrainrotSans-Regular.ttf" download><span class="plain">Desktop font</span><span>.ttf</span><span>180 KB</span></a></li>
+        <li><a href="./BrainrotSans-Regular.woff2" download><span class="plain">Web font</span><span>.woff2</span><span>97 KB</span></a></li>
+        <li><a href="./BrainrotSans-Regular.ttf" download><span class="plain">Desktop font</span><span>.ttf</span><span>393 KB</span></a></li>
         <li><a href="./OFL.txt"><span class="plain">License</span><span>.txt</span><span>SIL OFL 1.1</span></a></li>
       </ul>
     </div>
@@ -265,7 +418,7 @@
   /* calt translates, ss12 adds the color */
   font-feature-settings: "calt" 1, "ss12" 1;
   font-palette: --brainrot-light;
-  /* tracking would also space the hidden letters */
+  /* keep at 0: tracking spaces every word except the translated ones */
   letter-spacing: 0;
 }
 
@@ -280,7 +433,7 @@
 </main>
 
 <footer class="foot">
-  <p class="foot-close bs">Thank you, friends. Goodbye.</p>
+  <p class="foot-close bs"><span class="ph">Thank you</span>, friends. Goodbye.</p>
   <div class="foot-cols">
     <p class="bs">The original drawings are excellent, and they are not ours. Credit belongs to our friends at Vercel and Basement.studio.</p>
     <p class="plain">Based on <a href="https://github.com/vercel/geist-font">Geist</a> by Vercel and Basement.studio. Brainrot Sans is released under the <a href="./OFL.txt">SIL Open Font License 1.1</a>.</p>

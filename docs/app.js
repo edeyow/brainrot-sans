@@ -1,5 +1,7 @@
 /* This script runs the controls. It never edits the words you see translated:
-   the switches only set attributes on <html>, and the font does the rest. */
+   the switches only set attributes on <html>, and the font does the rest.
+   The one thing it may change is the kind of space inside a phrase, so that a
+   browser does not break the line there. See "Phrases at line ends". */
 (() => {
   'use strict';
 
@@ -19,7 +21,81 @@
     abstract: 'In this paper, we examine whether artificial intelligence is actually intelligent or merely mediocre. For example, our history shows that many people believe obvious lies, creating a major crisis for citizens and leaders alike. Our results are very impressive, clearly proving that focused teams achieve victory while lazy opponents face a serious error. In conclusion, this work is truly excellent.',
   };
 
+  // The government posts live in the HTML. The presets read them from there.
+  const postText = (id) => $(id).textContent.replace(/\s+/g, ' ').trim();
+  for (const name of ['fed', 'whitehouse', 'nasa', 'irs']) PRESETS[name] = postText(`post-${name}`);
+
   let matchers = [];
+  let phrases = [];
+  let capitals = null;
+
+  /* ---------- Phrases at line ends ---------- */
+
+  // A phrase such as "very good" is drawn as one glyph, but browsers still see
+  // a space they can break at. Chrome then draws the phrase twice. In the page
+  // copy, .ph spans with nowrap prevent that. A textarea cannot hold spans, so
+  // there the script uses a no-break space, if the engine shapes it as a space.
+  const NBSP = '\u00a0';
+  const NARROW = '\u202f';
+  let joiner = '';
+
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  function held(text) {
+    if (!joiner || !isOn('calt')) return plain(text);
+    // "the People" also belongs on one line: the font needs to see "the" to know
+    // the capital is mid-sentence. A narrow space would show there, so skip it.
+    const rules = joiner === NBSP && capitals ? [capitals, ...phrases] : phrases;
+    return rules.reduce((t, re) => t.replace(re, (m) => m.replaceAll(' ', joiner)), plain(text));
+  }
+
+  function phraseWidth(space, voice) {
+    const probe = document.createElement('span');
+    probe.className = voice;
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px';
+    probe.textContent = `very${space}good`;
+    document.body.append(probe);
+    const { width } = probe.getBoundingClientRect();
+    probe.remove();
+    return width;
+  }
+
+  function probePhrases() {
+    // "absolute cinema" is much wider than "very good", so width shows if it fired.
+    const fires = (space) => phraseWidth(space, 'rot') > 1.3 * phraseWidth(space, 'plain');
+    joiner = [NBSP, NARROW].find(fires) || '';
+    if (!fires(' ')) {
+      // WebKit measures a span word by word and would overlap the next one.
+      document.querySelectorAll('.ph').forEach((span) => {
+        const parent = span.parentNode;
+        span.replaceWith(span.textContent.replaceAll(' ', joiner || ' '));
+        parent.normalize();
+      });
+      document.querySelectorAll('.how .rot:not(input)').forEach((el) => {
+        if (!el.childElementCount) el.textContent = el.textContent.replaceAll(' ', joiner || ' ');
+      });
+    }
+    holdPhrases();
+  }
+
+  // Same length in and out, so the caret and the counts stay right.
+  function holdPhrases() {
+    const now = editor.value;
+    const want = held(now);
+    if (want === now) return;
+    if (document.activeElement !== editor) {
+      editor.value = want;
+      return;
+    }
+    const { selectionStart, selectionEnd, selectionDirection } = editor;
+    let from = 0;
+    let to = now.length;
+    while (want[from] === now[from]) from += 1;
+    while (want[to - 1] === now[to - 1]) to -= 1;
+    editor.setSelectionRange(from, to);
+    // insertText keeps the undo history, which setting .value would clear.
+    if (!document.execCommand('insertText', false, want.slice(from, to))) editor.value = want;
+    editor.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+  }
 
   /* ---------- Toast and clipboard ---------- */
 
@@ -95,6 +171,7 @@
     endIntro();
     root.dataset[feature] = on ? 'on' : 'off';
     document.querySelectorAll(`[data-toggle="${feature}"]`).forEach((b) => b.setAttribute('aria-pressed', String(on)));
+    holdPhrases();
     fitEditor();
     updateCount();
 
@@ -157,7 +234,7 @@
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
   function updateCount() {
-    const text = editor.value;
+    const text = plain(editor.value);
     const words = (text.match(/\S+/g) || []).length;
     const parts = [plural(text.length, 'character'), plural(words, 'word')];
     if (matchers.length) parts.push(plural(isOn('calt') ? countSwaps(text) : 0, 'swap'));
@@ -165,24 +242,48 @@
   }
 
   function setText(text) {
-    editor.value = text;
+    editor.value = held(text);
     onEdit();
   }
   function onEdit() {
     fitEditor();
     updateCount();
     document.querySelectorAll('[data-preset]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(PRESETS[b.dataset.preset] === editor.value));
+      b.setAttribute('aria-pressed', String(PRESETS[b.dataset.preset] === plain(editor.value)));
     });
   }
 
-  editor.addEventListener('input', onEdit);
+  editor.addEventListener('input', (e) => {
+    if (!e.isComposing && !/^history/.test(e.inputType)) holdPhrases();
+    onEdit();
+  });
+  editor.addEventListener('blur', holdPhrases);
+
+  // The clipboard always gets ordinary spaces.
+  for (const type of ['copy', 'cut']) {
+    editor.addEventListener(type, (e) => {
+      const { selectionStart, selectionEnd } = editor;
+      if (!joiner || selectionStart === selectionEnd) return;
+      e.preventDefault();
+      e.clipboardData.setData('text/plain', plain(editor.value.slice(selectionStart, selectionEnd)));
+      if (type === 'cut') document.execCommand('delete');
+    });
+  }
 
   $('presets').addEventListener('click', (e) => {
     const pill = e.target.closest('[data-preset]');
     if (!pill) return;
     setText(PRESETS[pill.dataset.preset]);
     pill.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+
+  document.querySelectorAll('[data-try]').forEach((button) => {
+    button.addEventListener('click', () => {
+      setText(postText(button.dataset.try));
+      replay(frame);
+      frame.focus({ preventScroll: true });
+      $('specimen').scrollIntoView();
+    });
   });
 
   const size = $('size');
@@ -201,7 +302,7 @@
   });
 
   $('copy-raw').addEventListener('click', async () => {
-    const text = editor.value;
+    const text = plain(editor.value);
     if (!text) {
       say('Nothing to copy yet. Type something formal first.');
       return;
@@ -287,9 +388,14 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       entries = (await response.json()).entries;
       if (!Array.isArray(entries) || !entries.length) throw new Error('No entries');
-      matchers = [...entries]
-        .sort((a, b) => b.source.length - a.source.length)
-        .map((e) => new RegExp(`(?<!\\p{L})${e.source}(?!\\p{L})`, 'giu'));
+      const longestFirst = [...entries].sort((a, b) => b.source.length - a.source.length);
+      const matcher = (e) => new RegExp(`(?<!\\p{L})${e.source}(?!\\p{L})`, 'giu');
+      matchers = longestFirst.map(matcher);
+      phrases = longestFirst.filter((e) => e.source.includes(' ')).map(matcher);
+      const titles = longestFirst.map((e) => e.source[0].toUpperCase() + e.source.slice(1)).join('|');
+      capitals = new RegExp(`(?<=[\\p{L},;]) (?:${titles})(?!\\p{L})`, 'gu');
+      holdPhrases();
+      fitEditor();
       renderList();
       updateCount();
     } catch {
@@ -348,6 +454,7 @@
 
   // Start the headline once the font is in, so the first line seen is formal.
   document.fonts.load('16px "Brainrot Sans"').catch(() => {}).then(() => {
+    probePhrases();
     fitEditor();
     if (root.dataset.intro) stepIntro(0);
   });
