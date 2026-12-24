@@ -133,6 +133,7 @@ code { font-family: var(--mono); font-size: .84em; font-variant-numeric: normal;
 ::selection { background: var(--violet); color: var(--on-violet); }
 
 main > section { scroll-margin-top: calc(var(--rail-h) - 1px); }
+#dict-note, #guard-raw { overflow-wrap: anywhere; } /* both repeat whatever you type */
 .specimen { scroll-margin-top: calc(var(--rail-h) + 16px); }
 
 /* Three voices. bs follows the switches, plain never translates, rot always does, in color. */
