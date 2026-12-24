@@ -34,8 +34,9 @@ All 427 rules are in [`docs/dictionary.json`](docs/dictionary.json).
 
 .brainrot {
   font-family: "Brainrot Sans", sans-serif;
-  font-variant-ligatures: contextual;     /* without this, letter-spacing switches it off */
   font-feature-settings: "calt" 1;        /* add "ss12" 1 to highlight the swaps */
+  font-palette: dark;                     /* highlight colors for a dark page, leave out on a light one */
+  letter-spacing: 0;                      /* a swapped phrase is a single glyph, so spacing would skip it */
 }
 
 .formal {
